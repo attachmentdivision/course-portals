@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two-Dimensional Design: Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Work Sans', sans-serif; color: #333; background: #fff; font-size: 0.85rem; line-height: 1.5; margin: 0 auto; padding: 3rem 4rem; }
+@media (max-width: 720px) { body { padding: 1.5rem 1rem; } }
+h1, h2, h3, h4, h5, h6 { color: #111; line-height: 1.2; }
+h1 { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; font-weight: 400; letter-spacing: 0.02em; line-height: 0.95; margin-bottom: 0.4rem; }
+h2 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+h5 { font-size: 0.85rem; font-weight: 600; }
+p { max-width: 70ch; }
+header { margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+.subtitle { color: #666; font-size: 0.95rem; margin-top: 0.25rem; }
+.meta-text { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888; white-space: nowrap; }
+.dev-banner { margin-top: 1.25rem; background: #f4f4f4; padding: 1rem 1.25rem; }
+.dev-banner p { color: #666; margin-top: 0.35rem; }
+.gantt { background: #fff; border: 1px solid #eee; box-shadow: 0 4px 12px rgba(0,0,0,0.04); padding: 1.75rem 2rem; margin-bottom: 2rem; }
+.gantt-row { display: grid; grid-template-columns: 1fr 2fr; gap: 0 1.2rem; align-items: center; margin-bottom: 0.75rem; }
+.gantt-row:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .gantt-row { grid-template-columns: 1fr; gap: 0.25rem; } }
+.gantt-label { font-size: 0.75rem; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gantt-track { background: #eee; height: 22px; position: relative; overflow: hidden; }
+.gantt-bar { position: absolute; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.gantt-bar span { font-size: 0.65rem; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.25); white-space: nowrap; padding: 0 6px; }
+details.module { background: #fff; border: 1px solid #eee; box-shadow: 0 4px 12px rgba(0,0,0,0.04); margin-bottom: 1rem; overflow: hidden; }
+details.module > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; cursor: pointer; list-style: none; transition: background 0.15s; }
+details.module > summary::-webkit-details-marker { display: none; }
+details.module > summary:hover { background: #f4f4f4; }
+.module-head-left { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
+.module-arrow { font-size: 0.75rem; line-height: 1; color: #888; display: inline-block; transition: transform 0.2s; flex-shrink: 0; }
+details.module[open] > summary .module-arrow { transform: rotate(90deg); }
+.module-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1.75rem 0.75rem; justify-content: flex-end; }
+.module-tags-bottom { padding: 0.25rem 1.75rem 1.1rem; }
+.tag-pill { background: #eee; color: #666; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; white-space: nowrap; }
+.module-body { padding: 0 1.75rem 0.75rem; }
+details.item { border-top: 1px solid #e0e0e0; }
+details.item > summary { padding: 0.9rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; list-style: none; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item > summary:hover .item-title { opacity: 0.7; }
+.item-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.item-left::before { content: "▶"; font-size: 0.65rem; color: #888; transition: transform 0.15s; flex-shrink: 0; }
+details.item[open] > summary .item-left::before { transform: rotate(90deg); }
+.item-right { display: flex; align-items: center; gap: 1.25rem; flex-shrink: 0; }
+.due-date { color: #888; font-size: 0.75rem; white-space: nowrap; }
+.item-body { padding: 0 0 1.5rem 1.4rem; color: #555; }
+.item-body p { margin-bottom: 0.6rem; }
+.item-body ul, .item-body ol { padding-left: 1.5rem; margin-bottom: 0.6rem; }
+.item-body li { margin-bottom: 0.2rem; max-width: 70ch; }
+.item-body h4, .item-body h5 { margin: 1rem 0 0.4rem; }
+.item-body a { color: #1565C0; text-decoration: none; }
+.item-body a:hover { text-decoration: underline; }
+.item-body img { max-width: 100%; height: auto; margin: 0.75rem 0; }
+.item-body iframe { max-width: 100%; width: 100%; aspect-ratio: 16/9; border: none; margin: 0.75rem 0; }
+.item-body code { font-family: Menlo, Monaco, monospace; background: #eee; color: #d63384; padding: 0.15em 0.35em; font-size: 0.85em; }
+.item-body pre { background: #f4f4f4; padding: 0.85rem; overflow-x: auto; margin: 0.75rem 0; }
+.item-body pre code { background: none; color: inherit; padding: 0; }
+.item-body table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+.item-body td, .item-body th { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e0e0e0; }
+.rubric { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed #e0e0e0; }
+.rubric-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid #eee; }
+.rubric-row:last-child { border-bottom: none; }
+.rubric-pts { font-weight: 600; color: #111; white-space: nowrap; }
+body { max-width: 1120px; background: #f4f4f4; }
+header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+.header-right { text-align: right; flex-shrink: 0; padding-top: 0.2rem; }
+.header-code { font-weight: 600; color: #111; font-size: 0.95rem; letter-spacing: 0.04em; }
+.gantt, details.module { border: none; }
+.title-meta { display: flex; align-items: center; gap: 1rem; margin-top: 0.25rem; }</style>
+</head>
+<body>
+<header>
+    <div class="header-top">
+        <h1>Two-Dimensional Design: Digital</h1>
+        <div class="header-right"><div class="header-code">FN113</div><div class="meta-text">2026–2027 Academic Year</div></div>
+    </div>
+    
+    
+</header>
+<main>
+    <div class="gantt">
+        <div class="gantt-row">
+            <div class="gantt-label">1 — Frame &amp; Field</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:0.00%;width:22.22%;background:#DB5A54;" title="1 — Frame &amp; Field">
+                    <span>3 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">2 — Space &amp; Movement</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:22.22%;width:14.81%;background:#E2BE5C;" title="2 — Space &amp; Movement">
+                    <span>2 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">5 — Nature &amp; Deconstruction</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:37.04%;width:29.63%;background:#955BD7;" title="5 — Nature &amp; Deconstruction">
+                    <span>4 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">3 — Material, Lens, Light &amp; Process (Text as Image)</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:66.67%;width:14.81%;background:#56C271;" title="3 — Material, Lens, Light &amp; Process (Text as Image)">
+                    <span>2 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">4 — Color</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:81.48%;width:18.52%;background:#4BA3C3;" title="4 — Color">
+                    <span>2.5 wks</span>
+                </div>
+            </div>
+        </div></div>
+    <section>
+        
+        <details class="module" open>
+            <summary>
+                <div class="module-head-left"><span class="module-arrow" style="color:#D3D3D3;">▶</span><h4>0 — Overview</h4></div>
+            </summary>
+            
+            <div class="module-body">
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">Overview &amp; Important Links (Homepage)</span></div>
+                        <div class="item-right">
+                            
+                            <span class="meta-text">Page</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        <hr>
+<table class="pa_container">
+<tbody>
+<tr>
+<td><strong>Course Title</strong></td>
+<td>2D Design</td>
+</tr>
+<tr>
+<td><strong>Course Code</strong></td>
+<td>FN113</td>
+</tr>
+<tr>
+<td><strong>Course Directory</strong></td>
+<td><a href="https://drive.google.com/open?id=126Z0cIBfwCp26HapjYA6Y-BUYGrRGIDT&amp;usp=drive_fs">Link to Google Drive</a></td>
+</tr>
+<tr>
+<td><strong>Note</strong></td>
+<td>This course is meant to be viewed via a web browser on a desktop/laptop computer and may not format correctly or work on Canvas's proprietary phone app</td>
+</tr>
+<tr>
+<td><strong>Instructor</strong></td>
+<td>Peter Alfano</td>
+</tr>
+<tr>
+<td><strong>Email</strong></td>
+<td><a href="mailto:palfano@meca.edu" target="_blank">palfano@meca.edu</a></td>
+</tr>
+<tr>
+<td><strong>Semester</strong></td>
+<td>Fall 2026</td>
+</tr>
+<tr>
+<td><strong>Location</strong></td>
+<td>POR 305</td>
+</tr>
+<tr>
+<td><strong>Day/Time</strong></td>
+<td><span>Tuesdays &amp; Fridays, 12 – 2:45 pm</span></td>
+</tr>
+<tr>
+<td><strong>Office Hours</strong></td>
+<td><span>Mondays &amp; Thursdays, 12 – 1 pm or by appointment</span></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<hr>
+<div class="pa_video_and_text">
+<div>
+<h4>Course Description</h4>
+<p>This course cultivates an understanding of design and composition through an in-depth investigation of two-dimensional phenomena and perceptual color. Through the successful completion of carefully sequenced exercises, students will gain an understanding of composition and design while developing the dexterity and skills with digital tools necessary to create work with intention and precision. The course works in conjunction with all Foundation studio, Liberal Arts, and Art History courses. Required: 3 credits/semester; 6 hours/week. No prerequisite.</p>
+<p>&nbsp;</p>
+</div>
+<div>
+<h4>Supplies</h4>
+<p>This is one of your first classes at the college, so the list is extensive; however, many of these supplies will be similar across your classes and carry over throughout your time here.</p>
+<ul>
+<li>
+<p><strong>Analog Materials (Required</strong>)</p>
+<ul>
+<li aria-level="1"><span>Class-specific bound sketchbook for drawing and note-taking</span></li>
+<li aria-level="1"><span>Cutting Tools</span>
+<ul>
+<li aria-level="1"><span>Straight edge</span></li>
+<li aria-level="1"><span>X-ACTO knife and extra</span></li>
+<li aria-level="1"><span>A cutting mat</span></li>
+<li aria-level="1"><span>scissors</span></li>
+</ul>
+</li>
+<li aria-level="1"><span>Drawing utensils:</span>
+<ul>
+<li aria-level="1"><span>Pencils (conventional or mechanical)</span></li>
+<li aria-level="1"><span>Pencil sharpener/sandpaper sharpening pad</span></li>
+<li aria-level="1"><span>Erasers (conventional and kneaded)</span></li>
+<li aria-level="1"><span>Sharpie® Fine and Extra Fine markers</span></li>
+</ul>
+</li>
+<li><span>Craft supplies</span>
+<ul>
+<li><span>tape,</span></li>
+<li><span>glue sticks,</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li>
+<p><strong>Digital Materials (Required)</strong></p>
+<ul>
+<li>Functional Laptop!</li>
+<li>Software Installed and Licensed
+<ul>
+<li>Adobe Illustrator</li>
+<li>Adobe Photoshop</li>
+<li>Adobe InDesign</li>
+<li>Adobe After Effects</li>
+</ul>
+</li>
+<li><span>Hard drives will fail, so not backing up your work could result in missed milestones, which will impact your grades. Bring a solid-state portable hard drive to class to back up and move work. 100–250 GB is adequate for most students. This drive can be shared with other courses.</span></li>
+<li><span>Students will also need to have their own digital storage. Please make sure you have a cloud backup (Google Drive or Dropbox).&nbsp;</span><span>Note: A Google Drive account is included with your tuition, but Dropbox, iCloud, etc., are also fine. Please make sure you are keeping an organized cloud backup of your work.</span></li>
+<li>Camera (Smart Phone is Fine)</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li><strong>Recommended (but not required)</strong>
+<ul>
+<li aria-level="1"><span>Personal headphones.</span></li>
+<li aria-level="1"><span>Other art supplies are based on where your concepts take you.</span></li>
+<li aria-level="1"><span>*Wacom Intuos Pro (Tablet + Pen) or Wacom Cintiq Pro (Tablet with Screen + Pen)&nbsp;</span></li>
+<li aria-level="1"><span>Pad of tracing paper (9″×12″ pad is recommended)</span></li>
+<li aria-level="1"><span>Pad of quadrille 4×4 grid/graph paper (9″×12″ pad, 4 squares per inch is recommended)</span></li>
+<li aria-level="1"><span>Micron pens (range 0.25MM to 0.70MM - any size you like to work with)</span></li>
+<li><span>Rapidograph pens</span></li>
+<li aria-level="1"><span>Copic markers</span></li>
+<li aria-level="1"><span>Prismacolor Premier colored pencils</span></li>
+<li aria-level="1">Digital camera</li>
+<li aria-level="1">Tripod</li>
+<li aria-level="1">Macro lens</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+                        
+                    </div>
+                </details></div>
+            
+        </details>
+
+        <details class="module" open>
+            <summary>
+                <div class="module-head-left"><span class="module-arrow" style="color:#DB5A54;">▶</span><h4>1 — Frame &amp; Field</h4></div>
+            </summary>
+            
+            <div class="module-body">
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1 — Frame &amp; Field — Overview</span></div>
+                        <div class="item-right">
+                            
+                            <span class="meta-text">Page</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h4>1 — Frame &amp; Field — Overview</h4>
+    <hr>
+    <h4>About</h4>
+    <p> This project has you use simple shapes to identify and explore some of the fundamental visual forces at play
+        when
+        constructing a composition. We'll start with aspect ratio and balance and progress to the meanings a viewer can
+        infer from the arrangement of and form of non-represetantation elements.</p>
+    <p>&nbsp;</p>
+    <hr>
+    <h4>Learning Objectives</h4>
+
+    <ul>
+        <li>Describe and apply aspect ratio in visual composition.</li>
+        <li>Evaluate resolution and DPI to determine sufficient output fidelity.</li>
+        <li>Select and use balance strategies such as symmetrical, asymmetrical, radial, and crystallographic
+            composition.</li>
+        <li>Apply Gestalt principles of part-to-whole relationships, including figure-ground and closure.</li>
+        <li>Use Gestalt principles of implied connection, including proximity and similarity.</li>
+        <li>Organize digital imaging files with effective naming, terminology, and best practices.</li>
+    </ul>
+    <p>&nbsp;</p>
+    <hr>
+    <details>
+        <summary><code>PROJECT METADATA (INTERNAL)</code></summary>
+        <code class="metadata">
+{
+    "output":    ["Printed Compositions", "Process Deck"],
+    "software":  ["Illustrator", "InDesign", "Photoshop"],
+    "tools":     ["Sketchbook", "Sharpie", "Ruler", "Stencils", "Whiteout", "Tape", "X-Acto knife", "Cutting mat"],
+    "materials": ["Paper", "Tracing paper"]
+}
+        </code>
+    </details>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1A&amp;B — Frame &amp; Balance</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 4</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+
+
+
+
+
+
+<div><hr>
+<h4>Learning Objectives</h4>
+<ol>
+<li>To create simple visual building blocks.</li>
+<li>To leverage the power of constraint. By only having simple visual elements to work with, you can analyze the forces happening with your frames without the burden of rendering representation or complex workflows. Also, if you learned to deconstruct a visual field and create dynamic compositions with simple visual elements, these principles will only be enhanced when using more complex forms.</li>
+<li>To explore four approaches in the construction of "balanced" compositions:</li>
+<li>To ensure you can carefully follow instructions and use Canvas to map out your tasks.&nbsp;</li>
+<li>To have you carefully tune your eyes and hands and look closely at what you're making.&nbsp;</li>
+<li>To sort out the logistics of working seamlessly across analog and digital, and of sharing and collecting work through Google Drive.</li>
+<li>Using Google Drive is a way to organise, back up, and share your work.</li>
+<li>To precisely measure using a ruler, carefully cut using an exacto, and protect your workspace by using a cutting mat.</li>
+</ol>
+<p>&nbsp;</p>
+<hr>
+<h4>Assignment</h4>
+<h4>In Class — 1A</h4>
+<ol>
+<li>Google Drive test:
+<ol>
+<li>Create a 2"x2" composition using pencil, lines, and/or rectangles exploring asymmetrical balance. Take a photo of that sketch.</li>
+<li>Export the photo from your photo manager as a .jpeg and carefully rename the file using this convention: <em>OneA_TestPhoto_YourInitials_00.jpeg.</em></li>
+<li>Upload that file to your folder in <a href="https://drive.google.com/drive/folders/12pV7EaOvyikepiB3jEieoh2ZEj28XEaK" target="_blank">/1A — Frame &amp; Balance — (Upload Test)</a></li>
+<li>Upload a link to that file as a Canvas submission.</li>
+</ol>
+</li>
+</ol>
+<p>&nbsp;</p>
+<h4>Homework — 1B</h4>
+<ol>
+<li>Construct <strong>four</strong> compositions. Each composition should reflect one of the four strategies for balancing a frame: bilateral, asymmetrical, radial, and crystalographic, covered in this lecture.
+<ol>
+<li>Begin by defining a 2"x2" square in your sketch book.</li>
+<li>Using only straight lines with a pencil and a ruler, create a study using lines of various thickness, positions, and orientations, but the same length for each composition.</li>
+<li>Using x paper, trace over those lines with sharpies, rulers, and whiteout. Be as precise as possible.&nbsp;</li>
+</ol>
+</li>
+<li>Scan your notebook and your refined ink drawing using the Kiosera. Rename each scan file based on its type of balance. You should have at least four files in total:
+<ol>
+<li><em>OneA_BilateralSymmetry_YourIniicals_00.jpeg</em></li>
+<li><em>OneA_Assymetrical_YourIniicals_00.jpeg</em></li>
+<li><em>OneA_Radial_YourIniicals_00.jpeg</em></li>
+<li><em>OneA_Crystalographic_YourInitials_00.jpeg</em></li>
+</ol>
+</li>
+<li>Find an example of Asymmetrical Balance and Crystallographic Balance in a design or artwork you like. This could be from a magazine, film still, comic book, website, etc. Make sure to note the artist and source.</li>
+<li>Upload your examples and composition photos to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=16PgQsb8cYEnAtz5tIzpabuU32IQvzWAO&amp;usp=drive_fs" target="_blank">/1A — Frame &amp; Balance</a></li>
+<li>Compress your files into a .zip and submit the URL to Canvas.</li>
+<li>Make sure you have everything you need for the semester. Please refer to the list of supplies <a href="https://meca.instructure.com/courses/3252/pages/student-supplies" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/pages/student-supplies" data-api-returntype="Page">found on this page</a>.</li>
+</ol>
+<h4>&nbsp;</h4>
+<p>&nbsp;</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1C — Iteration</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 8</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+
+
+<div>
+<p><a class="inline_disabled" href="https://drive.google.com/drive/folders/17g0G2dQnE_g6n1bQQD_KQ4d11W9AHv5e?usp=sharing" target="_blank">Print Drivers</a></p>
+<hr>
+<h4>Goals for this Milestone</h4>
+<ol>
+<li>The computer is a powerful tool for iterating compositions. With a simple <em>alt+drag</em> of an artboard, you have another version. It is also easy to position, scale &amp; rotate elements or groups of elements with an extremely high level of precision. This iteration is important as it enables you to go past default solutions and find something unexpected.&nbsp;</li>
+<li>Have a method for bringing the digital into the phyical i.e. printing.</li>
+<li>Introduce some of the elements of design, the <em>point, line and shape</em>.</li>
+</ol>
+<p>&nbsp;</p>
+<hr>
+<h4>Task (In Class &amp; Homework)</h4>
+<ol>
+<li>We will be returning to analogue methods in the future, but for this milestone, we'll focus on vector-based workflows, in this case, Adobe Illustrator. For each type of balance, using only points and straight lines, create <strong>at least </strong>4 new square 5" x 5" compositions (16 Total). Make each <strong>version as different from the others as possible</strong>. If this seems insurmountable, use a timer and spend between X and Y on each piece, which comes to about an hour of work.</li>
+<li>For each set of 4, draw an 11"x17' artboard around them, and print them out using tabloid sheets</li>
+<li>Upload the Illustrator file used to your GoogleDrive folder in <a href="https://drive.google.com/drive/folders/11jb4HMEZg2YrssiHHvXy0OXHb-r35McY">/1C — Iteration</a></li>
+<li>Submit a URL to your Illustrator file to Canvas</li>
+</ol>
+<p>&nbsp;</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1D — Figure Ground &amp; Closure — Part 1 — Stable Figure Ground</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 11</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+
+
+    <h4>Homework</h4>
+    <hr>
+    <p><a href="https://www.figma.com/deck/F0wIMoN8sIK3Xo5fTfZDt8/03-%E2%80%94-2D-%E2%80%94-Emergence---Implied-Whole?node-id=1002-39&amp;p=f&amp;viewport=160%2C24%2C0.56&amp;t=NX6AOENDo5vHKaV1-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1">Lecture
+            — Figure Ground &amp; Closure</a></p>
+    <p>password: <em>meca&amp;d</em></p>
+    <hr>
+    <div class="pa_video_and_text">
+        <div class="pa_video_container">
+            <p><iframe src="https://www.youtube.com/embed/8rJzmxWJNgk?si=hMZrX-hnDAPSHyOG" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </p>
+        </div>
+        <div>
+            <details>
+                <summary><strong>Review of File Setup &amp; Balance</strong></summary>
+                <ul>
+                    <li>Creating and Illustrator File, I'm changing this to 4" x 4" don't worry about changing the
+                        things you've already created</li>
+                    <li>The Shape, Select and Direct Select Tools</li>
+                    <li>Trim View</li>
+                    <li>Save as .ai file, remender to organise your folder and use a consistent and meaningful naming
+                        convention</li>
+                    <li>Duplicating Artboards</li>
+                    <li>Command + D</li>
+                    <li>The Trasform Effect</li>
+                    <li>Linking to InDesign</li>
+                    <li>Printing</li>
+                </ul>
+            </details>
+        </div>
+    </div>
+    <hr>
+
+    <p>In this milestone, you're going to experiment with the Gestalt principles of figure-ground and closure, while
+        maintaining the practice of creating multiple iterations, and using compostional balance and activating the
+        entire square. We are going to spend a week on this assignment, the first set is exploring stable figure ground
+        the next unstable. But please have a first pass of all compositions by next class session</p>
+    <p>In Illustrator, on 4"x 4" artboards using <strong>only black circles</strong>, create the following 6 or more
+        asymmetrical compositions: No overlapping or touching circles for now.</p>
+
+    <ol>
+        <li>Simple stable figure-ground: circles as figure, white as ground&nbsp;</li>
+        <li>Simple stable figure-ground: white as figure, circles as ground</li>
+        <li>Complex, highly-detailed, stable figure-ground: circles as figure, white as ground&nbsp;</li>
+        <li>Complex, highly-detailed, stable figure-ground: white as figure, circles as ground</li>
+        <li>2 or more implied circles using closure</li>
+    </ol>
+
+    <p>When you find one composition, put it aside and continue with the others. Return to earlier compositions to make
+        changes as you learn from experience. Iterate on all compositions several times by duplicating your boards.</p>
+    <p>When you are done, upload your Illustrator file to your named folder in <a href="https://drive.google.com/drive/folders/1t5ij5hNmWXRN81YfHi8RX0KE5pP7mfBg">/1D — Figure
+            Ground &amp; Closure — Part 1 — Stable Figure Ground</a> and submit a URL to your Illustrator file to Canvas
+    </p>
+    <hr>
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1E — Figure Ground &amp; Closure — Part 2 — Unstable Figure Ground</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 15</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+<p><a class="inline_disabled" href="https://www.figma.com/deck/cNKzZHfLE7JrarM5Tm5Vj2/04-%E2%80%94-2D-%E2%80%94-Review--Balance-Examples?node-id=2009-189&amp;viewport=-80%2C-71%2C0.57&amp;t=VF9K92D86WhcdSlR-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank">Lecture — Review &amp; Logistics</a></p>
+<p>Password: <em>meca&amp;d</em></p>
+<hr>
+<p>This milestone focuses on exploring unstable figure-ground relationships in your compositions and beginning to revise and organise your work into a cohesive deck.</p>
+<ol>
+<li>Create at least 8 more 4" x 4" compositions exploring unstable figure-ground</li>
+<ol>
+<li>4 or More x Unstable Figure-Ground, Dynamic Space: Create a series of unstable figure-ground illusions using overlapping circles (a transmogrification of Swiss cheese). You can start with one of your previous compositions and add white dots on top of black until the single layer of Swiss cheese has been transformed into several layers of white and black dots. Create a dynamic, illusionistic space. Start simple and add complexity with each iteration.<br>For Example:<br><img src="https://meca.instructure.com/courses/3252/files/320345/download?download_frd=1&amp;verifier=f06a025e-e0e5-4155-8496-bb931ad8be97" alt="image 13.jpg" width="239" height="309" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/320345" data-api-returntype="File" loading="lazy"><img src="https://meca.instructure.com/courses/3252/files/320346/download?download_frd=1&amp;verifier=b1189159-6ccf-4fe0-a7dd-6fb30379799e" alt="image 14.jpg" width="238" height="226" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/320346" data-api-returntype="File" loading="lazy"></li>
+<li>Minimum of 2 in which circles are masks or windows for other circles.<br>For Example:<br><img src="https://meca.instructure.com/courses/3252/files/320347/download?download_frd=1&amp;verifier=03fd6fce-c71a-4dff-9603-b7ecee0d1905" alt="FN113_2D Design_Faculty 1_Foundation Review AY24-25.jpeg" width="235" height="225" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/320347" data-api-returntype="File" loading="lazy"><img src="https://meca.instructure.com/courses/3252/files/320348/download?download_frd=1&amp;verifier=48e540de-6ce4-4db4-bd1d-55f80cad5d25" alt="FN113_2D Design_Faculty 1_Foundation Review AY24-252.jpeg" width="232" height="273" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/320348" data-api-returntype="File" loading="lazy"></li>
+<li>Minimum of 2 experimenting with the difference blend mode.<br>For Example:<br><img src="https://meca.instructure.com/courses/3252/files/320349/download?download_frd=1&amp;verifier=ec62e886-3677-400b-9943-88cf7347211e" alt="unitform1web.png" width="268" height="300" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/320349" data-api-returntype="File" loading="lazy"></li>
+</ol>
+<li>Begin to revise all compositions so far in project 1 course based on feedback and collect them into <a class="instructure_file_link inline_disabled" title="2D_FrameCollectionTemplate_02_pa.indd" href="https://meca.instructure.com/courses/3252/files/312756?verifier=b1e32013-46ea-42f8-b642-3492582029bd&amp;wrap=1" target="_blank" data-canvas-previewable="false" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/312756" data-api-returntype="File">this template</a>.</li>
+<li>Export a .pdf of the template to <a class="inline_disabled" href="https://drive.google.com/drive/folders/1vo5-_dOdQNjqaCsol4YNT3uunWaNhKZQ" target="_blank">/Assignment - 1E — Figure Ground &amp; Closure — Part 2 — Unstable Figure Ground</a></li>
+<li>Submit a link to the .pdf in Canvas</li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1F — Implied Connections — Opposing Pairs</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 22</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+<details>
+<summary>Agenda</summary>
+<ol>
+<li>Lecture — Universal Language</li>
+<li>Gestalt Part 2 — The Inferred Connection Among Elements</li>
+<li>Critique — 1E — Figure Ground &amp; Closure — Part 2 — Unstable Figure Ground</li>
+<li>BREAK</li>
+<li>Kickoff — 1F — Implied Connections — Opposing Pairs</li>
+<li>Work Session</li>
+</ol>
+</details><hr>
+<p><a class="inline_disabled" href="https://www.figma.com/deck/DG2i0bSzKivDoXQqYWJXsH/05-%E2%80%94-2D-%E2%80%94-Universal-Language---Gestalt-Part-2?node-id=3010-1332&amp;viewport=243%2C138%2C0.33&amp;t=n12T4Mf0n4ajAS8S-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank">Lecture — Gestalt Part 2 &amp; Universal Language</a></p>
+<p>password: <em>meca&amp;d</em></p>
+<hr>
+<p>The goal of visual design is often to create and communicate while embracing constraints. Create a pair of compositions that explore the expressive potential of composition using extremely simple forms by expressing four of the pairs of opposing words below. Select four pairs., and create several 4" x 4"compositions for each pair.</p>
+<p>Constraints</p>
+<ul>
+<li>Black and White</li>
+<li>Use only geometric shapes: triangles, circles, and squares.</li>
+<li>Do not use the shapes or outlines of shapes that can be described as objects like "star," "house," or "fender Stratocaster" ("square", "rectangle", "triangle" and "bar" are more neutral nouns, and therefore okay).</li>
+<li>Do not use any other materials, colors, or textures.</li>
+<li>Work in pairs so you can take advantage of the difference between your two compositions to make your meaning clear.</li>
+<li><strong>Work with adjectives, not nouns.</strong> Triangle, circle, and Square/Rectabgle are non-objective, therefore neutral, forms to evoke a descriptive adjective, not a noun.</li>
+<li>Study all four pairs in relationship to each other. Make changes to strengthen the expressive potential of each. Pay attention to how your eye moves through the composition and to what sort of Hierarchy you are developing between the formal elements of each composition and the role of balance within the piece.</li>
+<li>Please upload to your folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1uFybV5qqoGe2qKvUGTZrcEPyqvItmzz3" target="_blank">/1F — Implied Connections.</a></li>
+</ul>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th>Opposing Pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<ul>
+<li>Weathered/New</li>
+<li>Crisp/WIlted</li>
+<li>Fuzzy/Smooth</li>
+<li>Stretchy/Rigid</li>
+<li>Airy/Dense</li>
+<li>Hungry/Full</li>
+<li>Noisy/Quiet</li>
+<li>Natural/Artificial</li>
+<li>Peaceful/Violent</li>
+<li>Floating/Sinking</li>
+<li>Sleepy/Awake</li>
+</ul>
+</td>
+<td>
+<ul>
+<li>Wet/Dry</li>
+<li>Spicy/Bland</li>
+<li>Gritty/Clean</li>
+<li>Fast/Slow</li>
+<li>Spacious/Claustrophobic</li>
+<li>Sweet/Acidic</li>
+<li>Optimistic/Pessimistic</li>
+<li>Shiny/Matte</li>
+<li>Hot/Cold</li>
+<li>Comfortable/Uncomfortable</li>
+<li>Rhythmic/Arrhythmic</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">1G — Editing, Craft &amp; Collection</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 25</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+<details>
+<summary>Agenda</summary>
+<ol>
+<li>Other examples of linked files
+<ol>
+<li>The Internet</li>
+<li>Game design / Set Design</li>
+<li>Shaders</li>
+<li><span>Photography</span></li>
+<li><span>Video Editing</span></li>
+</ol>
+</li>
+<li><span>Review project evaluation rubrics</span></li>
+<li>Final Critique</li>
+<li>One-on-one meetings</li>
+</ol>
+<p>&nbsp;</p>
+</details><hr>
+<div>
+<h4>Goals for this Milestone</h4>
+<ul>
+<li>This is the final milestone for the first project.</li>
+<li>Analyze and organize your explorations for yourself, this course, and a future viewer.</li>
+<li>If any objective hasn't been met, now is the time to make revisions, as this will be your first graded assignment in the course.</li>
+</ul>
+<p>&nbsp;</p>
+<hr>
+<h4>Task — In Class &amp; Homework</h4>
+<ol>
+<li>Revise your work for project 1 and begin to style your process deck</li>
+<li>Upload your .pdf export to your Google Drive folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1IMNHWu24u8Rl0SISwES0nEQpUKWByX5_" target="_blank">/1G — Editing, Craft &amp; Collection</a></li>
+<li>Submit a URL to your file to Canvas</li>
+<li>Make sure After Effects is installed on your computer</li>
+</ol>
+<p>&nbsp;</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+                        <div class="rubric"><h5 class="meta-text" style="margin-bottom:0.5rem;">Grading Rubric</h5><div class="rubric-row"><div><strong>Milestone Objectives</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Do the studies meet the milestone objectives? For example, have you demonstrated a shift in figure/ground? Have you created an example of closure? Have you created an asymmetrical composition where the center of visual weight is not in the center of the frame? Etc.</div></div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Craft</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is the work completed with sufficient fidelity, or are there unappealing artifacts of its construction? For example, are there typos? Is the imagery pixelated? Did the assigned typeface not load? Is there distortion? For example, are circles ovals?</div></div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Aesthetic Appeal</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Does the work demonstrate compositional balance? How does the form relate to the frame?</div></div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Scope</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">What is the production value of your work? How far have you gone relative to your peers? Have you revised your work and incorporated updated studies into the deck in response to feedback?</div></div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Missing Work/Milestones</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">((# of Missed Milestones)/(Total # of Project Milestones)) * -100%</div></div><div class="rubric-pts">0 pts</div></div></div>
+                    </div>
+                </details></div>
+            <div class="module-tags module-tags-bottom"><span class="tag-pill">output: Printed Compositions</span><span class="tag-pill">output: Process Deck</span><span class="tag-pill">software: Illustrator</span><span class="tag-pill">software: InDesign</span><span class="tag-pill">software: Photoshop</span><span class="tag-pill">tools: Sketchbook</span><span class="tag-pill">tools: Sharpie</span><span class="tag-pill">tools: Ruler</span><span class="tag-pill">tools: Stencils</span><span class="tag-pill">tools: Whiteout</span><span class="tag-pill">tools: Tape</span><span class="tag-pill">tools: X-Acto knife</span><span class="tag-pill">tools: Cutting mat</span><span class="tag-pill">materials: Paper</span><span class="tag-pill">materials: Tracing paper</span></div>
+        </details>
+
+        <details class="module" open>
+            <summary>
+                <div class="module-head-left"><span class="module-arrow" style="color:#E2BE5C;">▶</span><h4>2 — Space &amp; Movement</h4></div>
+            </summary>
+            
+            <div class="module-body">
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">2 — Space &amp; Movement — Overview</span></div>
+                        <div class="item-right">
+                            
+                            <span class="meta-text">Page</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+<hr>
+<h4>About</h4>
+<p>This project has you explore rhythm both as a temporal principle — frame, beat, and waveform — and as a visual one by using consistent intervals and a grid. This project also serves as an introduction to relationships we can create between elemental visual forms and sounds through the use of the T's (Timing, Tone, Timbre, and Intensity)</p>
+<p>&nbsp;</p>
+<hr>
+<h4>Learning Objectives</h4>
+<ul>
+<li>Apply a regular interval, the grid, to create rhythm and organize form within the frame</li>
+<li>Leverage depth cues, such as overlap, value, and scale, to imply a dynamic space within a 2D image.</li>
+<li>Apply principles of animation such as timing and spacing.</li>
+<li>Organize motion work effectively using a timeline.</li>
+<li>Use keyframes, easing, and interpolation to shape animation.</li>
+<li>Experiment with the transformation of basic forms using translation, rotation, scaling, anchor points, and opacity (TRAPS).</li>
+<li>Prepare media using appropriate compression and technical specifications.</li>
+<li>Sync visual rhythm to audio with markers and waveforms.</li>
+<li>Connect sound and visual form through timing, tone, timbre, and intensity.</li>
+</ul>
+<p>&nbsp;</p>
+<hr><details>
+<summary><code>PROJECT METADATA (INTERNAL)</code></summary>
+<code class="metadata">
+{
+    "output":    ["Video with Audio", "Process Deck"],
+    "software":  ["Illustrator", "AfterEffects"],
+    "tools":     ["Sketchbook", "Pencil"]
+}
+        </code></details>
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">2A — Timing &amp; Spacing</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Sep 29</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+<div>Lecture — Space &amp; Movement</div>
+<div>password: <em>meca&amp;d</em></div>
+<div><hr><br>
+<ol>
+<li>Watch StudioBinder's History of Animation, found below.</li>
+<li>Create at least three grayscale pieces that explore timing, spacing, and rhythm using frame-by-frame animation. Projects should be 1920px x 1080px motion at 24fps, rendered as a .gif, each lasting over 2 seconds Adobe Photoshop, Adobe Animate, or another <strong>frame-by-frame</strong> software, if you prefer.
+<ol>
+<li>Magic Dot— Using only a single dot and stroke to create as much visual interest and movement as possible, experiment with arcs, acceleration, deceleration, and smears.</li>
+<li>Magic Dot + Depth: Using only circles, play with the illusion of depth using shifts in the scale of your dot.</li>
+<li>Experimental: Stick with black and white, but take what you've learned from one and two and experiment with combining studies or creating new forms and movements, such as combining two or more magic dot studies with linear elements.</li>
+</ol>
+</li>
+<li>Upload the .gif renders to your folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1XNDPQfiiPCW0bhCjLjEsQFwMnQcC_7Fx" target="_blank">/2A — Timing &amp; Spacing</a>. Use the following naming convention: 2A_Demo_00_yourInitials.gif and submit a URL to your file to Canvas.</li>
+</ol>
+<p>&nbsp;</p>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container">
+<p><iframe src="https://www.youtube.com/embed/MPuN8o5hwyA?si=M7NIHrXOXDTRngmK" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></p>
+</div>
+<div>
+<h4><strong>Introduction to Frame-by-Frame Animation in Photoshop</strong></h4>
+<ul>
+<li>Install the Framebar<a href="https://exchange.adobe.com/apps/6912/framebar" target="_blank">&nbsp;plugin</a> for Photoshop using Adobe Exchange</li>
+<li><a class="inline_disabled" href="https://exchange.adobe.com/apps/cc/7d1256ba/framebar" target="_blank">Framebar?</a></li>
+<li>Click the plus icon and create a 1920x1080 project at 24fps and name it 2A_Demo_00_yourInitials</li>
+<li>Select the brush tool and the hard round brush</li>
+<li>Create three frames using the 1 button and draw "1", "2", "3" across them. Scrub through the frames to see how you can add frames. You can also rearrange them, but of course that doesn't change the content</li>
+<li>Clear your frames by pressing the X icon</li>
+<li>What is Animation?</li>
+<li>Draw a dot on the first frame. To see our subsequent dots, we'll need to turn on onion skinning and set your settings to 2 before and 2 after.</li>
+<li>We'll look at creating a constant speed by evenly spacing dots, then speed up by creating a new sequence of dots with greater spacing</li>
+<li>Next, we'll explore changing the speed of the dot by varying the timing</li>
+<li>Acceleration and deceleration, and one method to plan that out using timing charts</li>
+<li>What happens when we make the dot move very fast?</li>
+<li>Export as a .gif using Save for Web</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container">
+<p><iframe src="https://www.youtube.com/embed/NQSC4BYe-lY?si=DmW-cMwrgnqyw24r" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></p>
+</div>
+<div>
+<h4><strong>Introduction to Adobe Animate</strong></h4>
+<ul>
+<li>Setting up a scene in Adobe Animate</li>
+<li>Explaining frame rate</li>
+<li>Timing</li>
+<li>Spacing</li>
+<li>Stretch</li>
+<li>Smears</li>
+<li>Magic Dot</li>
+<li>Depth</li>
+<li>Exporting as a .gif</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container">
+<p><iframe src="https://www.youtube.com/embed/V8A4qudmsX0?si=qK44e6jEbLYL9c9_" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></p>
+</div>
+<div><strong>Persistence of Vision Explained</strong></div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container">
+<p><iframe src="https://www.youtube.com/embed/LmyRZR8MaJI?si=HPheWuQcIXtknE54" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></p>
+</div>
+<div><strong>StudioBinder — History of Animation</strong></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">2B — First Pass</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 2</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+<div class="pa_video_and_text">
+<div>
+<h4>Homework</h4>
+<hr>
+<p>Create a:10 (10-second) animation in Adobe After Effects using simple black, white, and gray shapes — primarily elemental shapes such as circles, squares, triangles, lines, and rectangles,&nbsp; — <strong>arranged on a 16x9, 60px grid </strong>and moving in sync with <a id="206052" class="instructure_file_link inline_disabled" href="https://meca.instructure.com/courses/3252/files/295451?verifier=oMLi5bezGb4mGvM9eel3zjCyzpISJXC73GPgcGcq&amp;wrap=1" target="_blank" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/295451" data-api-returntype="File">one of the following rhythmic audio tracks</a>. <strong>Avoid representational imagery, nouns</strong>; instead, focus on the visual resonance among Timing, Tone, Timbre, and Intensity. An example of synced attributes is <a class="instructure_file_link inline_disabled" title="SyncedAttributes_v04 folder.zip" href="https://meca.instructure.com/courses/3252/files/315556?verifier=d448137a-63ff-4049-80bb-df30cc129f38&amp;wrap=1" target="_blank" data-canvas-previewable="false" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/315556" data-api-returntype="File">available here</a>.</p>
+<p>Begin with a styleframe in Illustrator.</p>
+<p>Please upload your renders and a styleframe to your named folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1QZM5aKKKpQevVHkcHB0Fkt6Haz8RDsRJ" target="_blank">/2B - First Pass</a></p>
+</div>
+<div>
+<h4>Delivery Specs</h4>
+<hr>
+<ul>
+<li>After Effects Composition&nbsp;preset &nbsp;- &nbsp;HDTV 1080 24</li>
+<li>Black &amp; White</li>
+<li>Circles and Rectangles Only</li>
+<li>16:9 grid; you can snap to grid lines every 120 pixels with two subdivisions.</li>
+<li>Size &nbsp;- &nbsp;1920 x 1080 w/square pixels</li>
+<li>Frame Rate &nbsp;- &nbsp;24 fps</li>
+<li>.mp4</li>
+<li>Length 10</li>
+<li>Audio &nbsp;- &nbsp;AAC 48000 Hz Stereo, Bitrate 320</li>
+</ul>
+</div>
+</div>
+<h4>Demos</h4>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/bu6thlanjrY?si=FUsK_0bs83XwVA_0" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>After Effects Setup</strong><br>
+<ul>
+<li>Setting up a new project at 1920 x 1080 @24fps</li>
+<li>After Effects preferences, linear interpolation</li>
+<li>Dividing the 16x9 frame into a grid - 120 with 2 subdivisions</li>
+<li>Creating a directory for our project files and future assets.</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/2V-BibYG1RQ?si=gX1M0SXEm9ILkXj8" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>Shapes ( Rectangles, Circles &amp; Snap to Grid )</strong><br>
+<ul>
+<li>Shape Tool (Circle &amp; Rectangle)</li>
+<li>Shapes versus Shape Layer</li>
+<li>Snap to grid</li>
+<li>Save as versus save</li>
+<li>Increment and save</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/gBJ19UkYI0Y?si=KrIm1nAZgoQBFEZ9" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>Shape Layer &amp; Transformations</strong><br>
+<ul>
+<li>The five key attributes: Transparency (Opacity), Rotation, Anchor Point, Position &amp; Scale</li>
+<li>You can remember them and their corresponding hotkeys with the handy acronym T.R.A.P.S.</li>
+<li>Pan behind “Y”</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/UfPnNBRupQ4?si=eH3EAII-nQ297eO_" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>Timing &amp; Spacing</strong><br>
+<ul>
+<li>The most foundational animation principle</li>
+<li>Adjusting Pivot</li>
+<li>To center the pivot point (known as the anchor point) in After Effects, select your layer and press Ctrl+Alt+Home on Windows or Cmd+Option+Home on Mac</li>
+<li>Timing</li>
+<li>Spacing</li>
+<li>Orient to a path (Layer/transform/auto orient/orient to the path)</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/djihch2ahRo?si=8vcCCOSc1MjQG93i" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>Holds &amp; Repositioning Keyframes</strong><br>
+<ul>
+<li>Holds</li>
+<li>Copying &amp; pasting keyframes</li>
+<li>Hotkeys, u</li>
+<li>Repositioning keyframes</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/bfbidTR2he4?si=O8Tv79wIMIXiC1WI" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>Sync Setup</strong><br>
+<ul>
+<li>Importing Audio</li>
+<li>Setting up the timeline</li>
+<li>Creating Markers, MacbookPro Control + 8, number pad *,</li>
+<li>Accents &amp; Pops</li>
+<li>The “;” key</li>
+</ul>
+</div>
+</div>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/1_FTOSCjNtY?si=xj3U6wMPEAHH1_oi" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div><strong>Outputting Animation</strong><br>
+<ul>
+<li>Setting up auto naming ( Chain of Custody )</li>
+<li>AppleProRes LT</li>
+<li>Query in Adobe Media Encoder</li>
+<li>Set encoding settings: VBR, 2 pass Target Bitrate: 8 Mbps Maximum Bit Rate: 10 Mbps</li>
+</ul>
+</div>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4>Student Examples</h4>
+<hr>
+<div class="pa_video_and_text">
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/iwBguU42UxU?si=c8qXaQL1zXg0UNmj" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div class="pa_video_container"><iframe src="https://www.youtube.com/embed/tQK-BfAyaCA?si=GyBvYFYPuFlqNboF" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">2C — Revisions &amp; Styleframes</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 6</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+<div>
+<p><strong>Step 1 — Critique In Groups</strong></p>
+<ol>
+<li>Is the animation “controlled” and “appropriate” for the piece? Does each movement have a reason for being there? What would improve the overall quality of the animation?</li>
+<li>Is the animation timing appropriate, expressive, and closely synced to the track? Are there missed opportunities for sync to track? What would improve the timing and/or sync of the animation?</li>
+<li>Are the compositions in the frame balanced (whether symmetrical, radial, or asymmetrical)? Do the compositions show clear alignment to the grid? How could principles like Symmetry (Self Similarity, Proximity, &amp; Alignment) and Contrast (Visual Hierarchy) be used to improve compositions within the frame?</li>
+<li>How well is the color used in the piece? Is there a good balance between the white, black, and gray elements? Does the usage of the black, white, and gray elements support or enhance the compositional choices? How could the use of color be improved?</li>
+<li>Is there an opportunity to create more of a connection to the four Ts?</li>
+<li>Is there clear “sequential unity”? In other words, is there a consistent method of movement and composition throughout the piece, or is there little connection between the beginning and the end? Do the design and animation progress or build from start to finish? Does the piece feel “whole” and “harmonious”? How could sequential unity be improved?</li>
+<li>Are there technical issues with After Effects that someone in your group could help you with?</li>
+</ol>
+<p><br><strong>Step 2</strong></p>
+<ol>
+<li>Now that you've analyzed your work, begin by revising and unifying the key compositional moments in your piece; in other words, fix your layouts first.</li>
+<li>Then, implement critique feedback and post your revisions as a final in your named folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1GoqBEVtD2bAyIq4S-LBCzEF1Z_CbxdyX" target="_blank">2C — Revisions &amp; Evaluation</a></li>
+</ol>
+<p>&nbsp;</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">2D — Final</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 9</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+<p>Implement feedback and upload a final render to your folder in <a class="inline_disabled" title="Link" href="https://drive.google.com/drive/folders/1hEN2rDK8gv4n2sd61l6Yvapc8H53gzlu" target="_blank">/2D — Final.</a></p>
+
+
+
+
+
+
+
+
+
+
+
+                        <div class="rubric"><h5 class="meta-text" style="margin-bottom:0.5rem;">Grading Rubric</h5><div class="rubric-row"><div><strong>Craft</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is the quality of the movement smooth, controlled, and appropriate to the audio? Do the layouts conform to the grid? Is anything pixelated?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Timing and Sync</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is the piece expressive? Is there rhythmic timing and sync to track?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Aesthetic Appeal</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is there a clear sense of balance and visual interest?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Scope</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">What is the production value of your piece? Is there an array of elements and visual complexity?  How far have you gone relative to your peers?</div></div><div class="rubric-pts">10 pts</div></div><div class="rubric-row"><div><strong>Sequence</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is there some progression throughout the piece or is it monotonous?</div></div><div class="rubric-pts">15 pts</div></div><div class="rubric-row"><div><strong>Unity</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is there an inner logic to the ship, language and movement or do things feel random and unconnected?</div></div><div class="rubric-pts">15 pts</div></div></div>
+                    </div>
+                </details></div>
+            <div class="module-tags module-tags-bottom"><span class="tag-pill">output: Video with Audio</span><span class="tag-pill">output: Process Deck</span><span class="tag-pill">software: Illustrator</span><span class="tag-pill">software: AfterEffects</span><span class="tag-pill">tools: Sketchbook</span><span class="tag-pill">tools: Pencil</span></div>
+        </details>
+
+        <details class="module" open>
+            <summary>
+                <div class="module-head-left"><span class="module-arrow" style="color:#56C271;">▶</span><h4>3 — Material, Lens, Light &amp; Process (Text as Image)</h4></div>
+            </summary>
+            
+            <div class="module-body">
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">3 — Material, Lens, Light &amp; Process (Text as Image)</span></div>
+                        <div class="item-right">
+                            
+                            <span class="meta-text">Page</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <hr>
+    <p>This project explores a quick method for creating beautiful original sculptural letterforms and treating the type
+        itself as the subject. A letterform can be virtually anything. This exercise is the first in which the process
+        creates form; in this case, we'll explore material, light, and iteration. Every medium, even printer paper, has
+        something beautiful to leverage in your work.</p>
+    <p>The other component of this project is that the letterforms are malleable. This means that the form and lighting
+        of the text can imbue additional meaning into the piece.</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <hr>
+    <h4>Learning Objectives</h4>
+    <ul>
+        <li>Frame the design process as an iterative verb: plan, test, and refine.</li>
+        <li>Explore and experiment with materials to generate original sculptural letterforms.</li>
+        <li>Treat text as image by composing letterforms as photographic subjects.</li>
+        <li>Use lens-based techniques and basic photographic practices to capture form.</li>
+        <li>Translate three-dimensional forms into effective two-dimensional images.</li>
+        <li>Apply fundamental lighting principles to control mood and reveal form.</li>
+    </ul>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">3A — Exploration</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 13</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+<hr>
+<h4>Lesson Plan</h4>
+<ol>
+<li>Lecture — Process</li>
+<li>Lecture — Lighting Fundamentals</li>
+<li>Demo — Paper Typography</li>
+<li>Demo — Lighting</li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><a class="inline_disabled" href="https://www.figma.com/deck/FGBWXiFhVrAkz7rROcDzCP/12-%E2%80%94-2D-%E2%80%94-Texture--Value---Process?node-id=5022-694&amp;viewport=-32%2C-10545%2C0.26&amp;t=MOZnH0JGwCpD5GSD-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank">Examples Lecture</a></p>
+<p>password: <em>meca&amp;d</em></p>
+<hr>
+<h4>Assignment</h4>
+<ol>
+<li>Create a minimum of nine 1920px x 1080px <strong>square </strong>black and white frames of your first name ( or what you prefer to go by ) with paper typography. Focus on light and shadow, type as a sculptural form, and consistency among the letterforms. Make the nine black-and-white frames as <strong>different as possible. Shoot for 9</strong></li>
+<li>
+<p>Experiment with different constructions such as folding, twisting, bending, tearing, cases such as all upper, all lower, title, or mixed case, and the different lighting scenarios. Consider the use of a version grid if your studies are looking too similar, for example:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fold</th>
+<th>Bend</th>
+<th>Twist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uppercase</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Lowercase</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mixed Case</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>This original set can be loose, quick, and exploratory. Your goal should be to determine what is possible when working with this material (paper). Don't start with an existing typeface or reference from the internet, but rather see where the process and material take you.</p>
+</li>
+<li>Please upload your work to your folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1kBGgPuvn2tAhxIyg0XwOsUQ0hETHmq05" target="_blank">/3A — Exploration</a> no later than 15 minutes before the start of the next class session.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">3B — Concept Development, Verb &amp; Sequence</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 23</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+<hr>
+<p>Design is the merging of form and content. In this case, the content is the verb you've been assigned (see below).</p>
+<ol>
+<li><span><strong>Using only paper and light.</strong> Create a minimum of three </span><strong>different</strong><span><strong> (1920 x 1080) styleframes</strong>&nbsp;in which the letterforms, material, composition, and lighting complement and enhance the meaning of the assigned verb. Look up your verb to make sure your designs resonate with its definition. </span><strong>Avoid iconography and noun-based solutions</strong><span> but rather use the construction, gesture, lighting, and placement of the letterforms themselves to imbue meaning. A stylefame is a single polished frame from a potential animation. It establishes the finished look of the piece, and is created before an animation goes into production.</span></li>
+<li><span>Each of your three styleframes should be <strong>refined</strong>, with carefully constructed letterforms free of unwanted construction,n digital, or lighting artifacts, which cast your ideas in the best possible light.</span></li>
+<li><span>For each styleframe, sketch a thumbnail storyboard <strong>sequence</strong> in pencil that shows,<strong> at minimum,</strong> a beginning, middle, and end frame.</span></li>
+<li><span>Collect your style frames and thumbnails into a simple five-page 1920 x 1080 PDF, and be ready to talk about them in class.</span>
+<ol>
+<li><span>Verb Definition</span></li>
+<li><span>Direction 1 Thumbnails</span></li>
+<li><span>Direction 1 Styleframe (full screen)</span></li>
+<li><span>Direction 2 Thumbnails</span></li>
+<li><span>Direction 2 Styleframe (full screen)</span></li>
+<li><span>Direction 3 Thumbnails</span></li>
+<li><span>Direction 3 Styleframe (full screen)</span></li>
+</ol>
+</li>
+<li>Please upload your work to your folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1NBPZccI-mRMQ80Pyd-XSIVZ46N7mMGEm" target="_blank">/3B — Concept Development, Verb &amp; Sequence</a></li>
+</ol>
+<p>&nbsp;</p>
+<hr>
+<table>
+<thead>
+<tr>
+<th><strong>Verb</strong></th>
+<th><strong>Student 1</strong></th>
+<th><strong>Student 2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amplify</td>
+<td>Toby Galley</td>
+<td>Ellectra Rolfe</td>
+</tr>
+<tr>
+<td>Discover</td>
+<td>Caitlyn Muller</td>
+<td>Ivy Burk</td>
+</tr>
+<tr>
+<td>Gravitate</td>
+<td>Gabriel Cordova-Flynn</td>
+<td>Aidan Marony</td>
+</tr>
+<tr>
+<td>Indulge</td>
+<td>Hailey Schunemann</td>
+<td>Shiloh Runquist-Ariza</td>
+</tr>
+<tr>
+<td>Agitate</td>
+<td>Caroline Brown</td>
+<td>Audrey Gagnon</td>
+</tr>
+<tr>
+<td>Liberate</td>
+<td>Liam Poulin</td>
+<td>Wyatt Tarr</td>
+</tr>
+<tr>
+<td><span>Ensnare</span></td>
+<td>Ashar Velez</td>
+<td>Ashley Langkowski</td>
+</tr>
+<tr>
+<td>Conform</td>
+<td>Zoe Collins</td>
+<td>Lucas LaPointe</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Jack Johnston</td>
+<td>Ruby Rodriguez</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">3C — Full Storyboard</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 27</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+    <p>Almost every design process, in some way, follows a basic two-part structure. The first part is to work quickly
+        and loosely and generate as many different ideas as possible. The second part involves carefully refining a
+        small set of candidates with the most potential.</p>
+    <ol>
+        <li>For this next round of Project 3, develop your strongest style/thumbnail sequences from 3B (<em>or a new
+                idea</em>) into a complete storyboard using paper and light. The number of frames is up to you, but
+            consider your sequence's beginning, middle, and end. Your frames also need to be 16x9 (1920x1080). What is
+            the first thing we see, and how does your story resolve?</li>
+        <li>Collect your frames into a deck. This deck should include everything you have created for this project so
+            far such as sketches, early versions and style frames. The whole process and how it is organized is the
+            deliverable. Upload it into your named folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/1OVSg1P_jB2USqdux79oITNVylZL09eyJ">/3C — Full
+                Storyboard.</a></li>
+    </ol>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <hr>
+    <div class="pa_video_and_text">
+        <div class="pa_video_container">
+            <p><iframe src="https://www.youtube.com/embed/oJ4BtEe8tvg?si=L0-f5XA6jn69BIn1" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </p>
+        </div>
+        <div>
+            <p><strong>Building a Deck</strong></p>
+
+            <ul>
+                <li>What should a deck do?</li>
+                <ul>
+                    <li>Stand on its own without any outside explanation.</li>
+                    <li>Cast the work within it in the best possible light, it is the fastest means to elevate your
+                        work.
+                        One way it does this</li>
+                    <li>is by creating a frame that removes other distractions.</li>
+                    <li>It enables you to propose something that doesn’t exist yet or sum up a whole package.</li>
+                    <li>Keeps you honest as a designer about your own ideas by forcing you to explain them back to
+                        yourself</li>
+                </ul>
+                <li>What is the voice of your deck? What are two common possibilities? What are some others?</li>
+                <li>What are the key elements in a deck, and which of them can be automated?</li>
+                <ul>
+                    <li>What was the task?</li>
+                    <li>Who made this?</li>
+                    <li>When?</li>
+                </ul>
+
+
+                <li>- Where are we? (page number/folio)</li>
+                <li>- Twelve column grids have many common factors facilitating many possible frame sequence layouts,
+                    2up, 4up, 3up, and
+                    6up.</li>
+                <li>Maintaining consistency with parent pages.</li>
+            </ul>
+
+        </div>
+    </div>
+
+    
+    
+    
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">3D — Refined Sequence &amp; Evaluation</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 30</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+<h4><strong>Task</strong></h4>
+<p>Review the evaluation criteria below to self-assess as you work. <span>Consider ways to make the progression clearer and enhance the sequence. </span><span>Identify formal opportunities and address the visual moments catching our eyes (symmetry &amp; contrast)</span></p>
+<p>Please upload your deck as a PDF, using the high-quality print setting, to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1JHxtDTq8C1ZO2BtsE3FoFSNv-Vzksa0u&amp;usp=drive_fs" target="_blank">/3D — Refined Sequence &amp; Evaluation</a><span>.</span><br><br></p>
+<p><strong>Deliverables</strong></p>
+<ul>
+<li><span>Styleframes - 1920 x 1080 px, Black and White</span></li>
+<li><span>The deck is 1920 x 1080 pts, including all your work. The presentation sequence is up to you, but please include all of the process work you’ve completed for Project 1</span></li>
+</ul>
+<p>&nbsp;</p>
+<hr>
+<h4><span><strong>Craft Guidelines</strong><br>Here are some guidelines that can help with the fidelity of your images and a sense of cohesion among the letterforms.</span></h4>
+<p>&nbsp;</p>
+<p><strong>Letterforms</strong></p>
+<p>Think about the relationships among the letterforms and use the mantra: <em>Make it the same or make it differen</em>t. For example, If there's a baseline, then all the characters should either share that baseline or not line up at all. Make your intentions clear to the viewer. Is there consistent letter spacing ( good kerning)?&nbsp; Do the counters and the white spaces within the letters themselves feel consistent? Is there a rule for ascenders and descenders or are they all unique? etc. Also, ask yourself, Is this verb is legible?</p>
+<p>&nbsp;</p>
+<p><strong>Capture / Camera</strong></p>
+<p><i>Base this on what you have to work with, if it's just your phone, don't stress.</i></p>
+<ol>
+<li>Use the lowest ISO possible.</li>
+<li>If possible, shoot RAW.</li>
+<li>Make sure the white balance matches the shooting lighting, especially when not shooting RAW, but because we're sticking to black and white this isn't that big a deal.</li>
+<li>If a shallow focus is not part of the look, use a fStop that utilizes the sweet spot of the lens (f8 - f16).</li>
+<li>If you can not achieve the desired iso and f-stop setting for maximum fidelity, use a tripod and a slower shutter speed.</li>
+<li>If possible, use a mirror lockup and a timer or a bulb.</li>
+<li>Check your histogram. Ideally, the whites should be as close to the right as possible without going over ( like <em>The Price is Right</em>).<br><br></li>
+</ol>
+<p><strong>Paper </strong></p>
+<ol>
+<li>&nbsp;If used, make sure cut lines are&nbsp;flipped horizontally on the backside of the paper.</li>
+<li>A bone folder can help to create crisp creases.&nbsp;</li>
+</ol>
+<p>&nbsp;</p>
+<div><strong>Post</strong></div>
+<ol>
+<li>Use a hue saturation adjustment layer to make the image black and white.</li>
+<li>Clone out the tape, smudges, and unwanted creases.</li>
+<li>Use a levels adjustment layer to adjust the white point and black point.</li>
+<li>Use a curves adjustment layer to refine the desired amount of contrast.</li>
+</ol>
+<p>&nbsp;</p>
+
+
+
+
+
+
+                        <div class="rubric"><h5 class="meta-text" style="margin-bottom:0.5rem;">Grading Rubric</h5><div class="rubric-row"><div><strong>Craft</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Craft implies value. Is there consistency among the letterforms? Is your name and verb legible? Are your images at high fidelity, sharp with low noise, at optimal exposure? Are there stray marks or construction artifacts that distract from the letterforms? Etc.</div></div><div class="rubric-pts">10 pts</div></div><div class="rubric-row"><div>Aesthetic Appeal</div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Scope</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Are there several viable versions? Is there a wide variety of different approaches?</div></div><div class="rubric-pts">15 pts</div></div><div class="rubric-row"><div><strong>Process</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Have you embraced the medium? Are your letterforms and frames such that they could only be made with paper and light?</div></div><div class="rubric-pts">15 pts</div></div><div class="rubric-row"><div><strong>Appropriateness / Concept</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Does the form reinforce the meaning of the assigned verb? Does it communicate?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Sequence</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Does the progression of events over two or more frames reinforce the meaning of your assigned verb? Is there a clear beginning and end?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Deductions</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">-3% of the final grade in this course for each missed milestone. Calculated per project as follows: ((#ofMissedProjectMilestones)/(Total #ofProjectMilstones))*-100.</div></div><div class="rubric-pts">0 pts</div></div></div>
+                    </div>
+                </details></div>
+            
+        </details>
+
+        <details class="module" open>
+            <summary>
+                <div class="module-head-left"><span class="module-arrow" style="color:#4BA3C3;">▶</span><h4>4 — Color</h4></div>
+            </summary>
+            
+            <div class="module-body">
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">4 — Color — Overview</span></div>
+                        <div class="item-right">
+                            
+                            <span class="meta-text">Page</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        “It is not our eyes that see but our minds”<div><br></div><div>The project introduces color, both as a key component of design but also as a factor in visual communication.</div><div><br></div><div><br></div>
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">4A — Color Associations &amp; Test Images</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Nov 3</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<p><a class="inline_disabled" href="https://www.figma.com/deck/lVx8qpq4Rfnwgu64qYtLZj/17-%E2%80%94-2D-%E2%80%94-Color-Spaces?node-id=5005-820&amp;p=f&amp;viewport=98%2C271%2C0.09&amp;t=7J9ifHIeKvy7mVXC-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank">Lecture — Color &amp; Examples</a></p>
+<p>Password: <em>meca&amp;d</em></p>
+<p>&nbsp;</p>
+<hr>
+<h4>Part 1 — Color Associations</h4>
+
+<p><strong>Objective</strong><br>Students will identify their personal views towards color and discuss the more common associations and meanings attributed to specific hues. Some associations, especially those associated with the senses, are universal, while others are dependent on culture. Understanding these associations can help you choose color palettes with the potential to enhance meaning in your design work.<br><br></p>
+<p><strong>Task<br></strong>Identify your honest and immediate color associations with specific words/emotions. Trust your first reaction, and work quickly. Don't worry about being "wrong."&nbsp;Completed steps 01-05 in class on the LAB (MAC) machines.</p>
+<ol>
+<li>Download and open <a class="instructure_file_link inline_disabled" title="_.ai" href="https://meca.instructure.com/courses/3252/files/321538?verifier=c279e447-5a33-4ba0-b9f7-b9826c2dc48b&amp;wrap=1" target="_blank" data-canvas-previewable="false" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/321538" data-api-returntype="File">this AI template</a> ("_.ai"). Do NOT rename the file</li>
+<li><strong></strong>In the Artboard Panel
+<ul>
+<li>Add your username AFTER the "_" for each artboard</li>
+<li>Example: ENVY_palfano</li>
+</ul>
+</li>
+<li>React immediately and honestly to each of the 21 words. Don't worry about being wrong.
+<ul>
+<li>Use the color picker and HSB sliders to create the color you think is most appropriate to convey the meaning/emotion of each word</li>
+<li>Do not spend more than a minute or two on each; you should be done before the end of class.</li>
+</ul>
+</li>
+<li>In the Artboard Panel
+<ul>
+<li>Export &gt; Export As &gt; PNG; check "Use Artboards"</li>
+<li>If correct, files should follow this format: __ENVY_palfano.png</li>
+</ul>
+</li>
+<li><strong></strong>Upload your PNGs to your <a class="inline_disabled" href="https://drive.google.com/open?id=1ivXvBl5gq1b4c6ZVOfOYttsjkGUMCbdv&amp;usp=drive_fs" target="_blank">Section / COLOR_KEYWORD folders</a></li>
+</ol>
+<p>&nbsp;</p>
+<hr>
+<h4>Part 2 — Two Test Image Sketches</h4>
+<p><strong>Objective</strong></p>
+<p>This is the opportunity to test what you've learned, bring your other interests into this course, and use representational imagery. We need two graphic images to test out palettes and perceptual phenomena of color. One that focuses on either depth or light, and the other that focuses on transparency and overlap.</p>
+<p>&nbsp;</p>
+<p><strong>Task</strong></p>
+<ol>
+<li>In your sketchbooks, create two exact 4:3 1.5 in x 1.125 (1 &amp; 1/8) in pencil drawings. The subject can be of your choosing; these drawings could be based on simple shapes, typography, landscapes, architecture, still lifes, etc. Part of the reason we're working at the small scale is that it ensures that there won't be too much detail, so we can test limited palettes. I showed you some examples in the lecture. The first drawing should focus on either depth or light, as it will be the testing ground for how colors emerge from the frame. The second drawing should be something that showcases transparency or overlap, as it will be the testing ground for mixing colors from your palettes.</li>
+<li>Scan these drawings carefully using the scanner in 316</li>
+<li>Upload the scanned files to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1tYhKNTCYOsCNQWNwTXVuupM8EuMs-Uwi&amp;usp=drive_fs" target="_blank">/4A — Color Associations &amp; Test Image</a></li>
+</ol>
+<p>&nbsp;</p>
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">4B — Color Harmonies</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Nov 6</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<ol>
+<li>Vectorize your two drawings in Illustrator on 1080pt x 810pt (4:3) artboards so you can easily test varied palettes.</li>
+<li>Pick a starting color that you most closely associate with a keyword you'd use to describe your drawing, such as "nature", "whimsy", "warmth", or "sadness".</li>
+<li>Use that color as a root, and use <a class="instructure_file_link inline_disabled" title="ColorHarmony_Template _v2.ai" href="https://meca.instructure.com/courses/3252/files/322180?verifier=8fd40810-dd36-4598-8f95-1e661c1bd2c3&amp;wrap=1" target="_blank" data-canvas-previewable="false" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/322180" data-api-returntype="File">this template</a> and the provided color wheel or<a class="inline_disabled" title="Link" href="https://color.adobe.com/create/color-wheel" target="_blank">Adobe Color</a> to find your starting hues as you develop each of your palettes. Adjust the starting colors' saturation and values to create a functional palette where the colors work cohesively and don't clash, for example, by giving all colors the same saturation and value.</li>
+<li>Test 1 of these palettes (for example, monochromatic, analogous, and complementary) by placing them in your "depth/light" drawing</li>
+<li>Please upload your work to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1ceyhHwMxEl_XQ06qzkphQw3mEIFwuB0e&amp;usp=drive_fs" target="_blank">/4B — Color Harmonies</a></li>
+</ol>
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">4C — Color as Depth Cue &amp; Transparency</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Nov 10</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        <h4>Goals</h4>
+<p>These are three goals for this milestone. The first is to test your palettes by applying the colors to your compositions. Next is to see how the colors can reinforce or reverse emphasis in your compositions. Finally, it's to find the middle color when mixing colors in your compositions.</p>
+<hr>
+<h4>Task</h4>
+<ol>
+<li>
+<ol>
+<li>Collect your work for Project Four into a deck.</li>
+<li>Remove the outlines in your illustrations and revise your depth illustration based on feedback and use it to test out three other palettes from 4B. You can revise and expand your palettes based on what you observe by testing them out.</li>
+<li>The goal of this step is to play with shifting the emphasis in your drawings by using color. Pick one palette from 4B and create two versions of your illustrations: one should reinforce the existing visual hierarchy, and the other, using the same colors assigned to different elements, should invert the visual hierarchy.</li>
+<li><span>To </span><span>further </span><span>refine </span><span>our </span><span>understanding </span><span>of </span><span>hue</span><span>, </span><span>value</span><span>, </span><span>and </span><span>intensity </span><span>through </span><span>mixing </span><span>color </span><span>to </span><span>create </span><span>an </span><span>"</span><span>illusion </span><span>of </span><span>t</span><span>r</span><span>ansparency," </span>Use your transparency illustration to mix colors<span>&nbsp;</span><span>that </span><span>are </span><span>optically halfway</span><span>&nbsp;</span><span>between </span><span>the </span><span>2 </span><span>colors that you're overlapping</span><span>.</span><span>&nbsp;It can be helpful to choose 2 analogous hues of similar intensity. Find a color that is optically halfway between the 2 colors you selected (this refers to halfway between the colors' hue, value, and intensity).&nbsp;<br></span>
+<ul>
+<li><span>Value: if you chose one light color and one dark color, the color in between will be of relatively medium value&nbsp;<br></span></li>
+<li><span>Hue: if you chose a Blue-green and a green, the color in between would be a blue-green that was mostly made up of Green.&nbsp;<br></span></li>
+<li><span>Intensity: if you chose a very bright color and a very dull color, the color in between would be of medium intensity. For Example: Color #1: a light, dull, Blue-green Plus Color #2: a dark, bright green. Equals Color #3: a medium value, medium intensity Blue-green that was mostly green with just a little blue in it.&nbsp;<br></span></li>
+<li><span>When you start getting close to finding a color that is exactly in between, look at the effect it creates. If color #1 looks like it is on top of color #2, then you probably need to add more of color #2. If you do this correctly, you will create an <strong>illusion of transparency</strong>, and neither color will feel like it is resting on top of the other.&nbsp;</span></li>
+</ul>
+</li>
+<li>Please upload a PDF of your work to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1d4--j7o9A0nnRZv3hCRnHJYiOxSQPHkU&amp;usp=drive_fs" target="_blank">4C — Color as Depth Cue &amp; Transparency</a></li>
+</ol>
+</li>
+</ol>
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">4D — Color as Depth Cue &amp; Transparency — R2</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Nov 13</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        <h4>Goals</h4>
+<p>These are three goals for this milestone. The first is to test your palettes by applying the colors to your compositions. Next is to see how the colors can reinforce or reverse emphasis in your compositions. Finally, it's to find the middle color when mixing colors in your compositions.</p>
+<hr>
+<h4>Task</h4>
+<ol>
+<li>
+<ol>
+<li>Collect your work for Project Four into a deck.</li>
+<li>Remove the outlines in your illustrations and revise your depth illustration based on feedback and use it to test out three other palettes from 4B. You can revise and expand your palettes based on what you observe by testing them out.</li>
+<li>The goal of this step is to play with shifting the emphasis in your drawings by using color. Pick one palette from 4B and create two versions of your illustrations: one should reinforce the existing visual hierarchy, and the other, using the same colors assigned to different elements, should invert the visual hierarchy.</li>
+<li><span>To </span><span>further </span><span>refine </span><span>our </span><span>understanding </span><span>of </span><span>hue</span><span>, </span><span>value</span><span>, </span><span>and </span><span>intensity </span><span>through </span><span>mixing </span><span>color </span><span>to </span><span>create </span><span>an </span><span>"</span><span>illusion </span><span>of </span><span>t</span><span>r</span><span>ansparency," </span>Use your transparency illustration to mix colors<span>&nbsp;</span><span>that </span><span>are </span><span>optically halfway</span><span>&nbsp;</span><span>between </span><span>the </span><span>2 </span><span>colors that you're overlapping</span><span>.</span><span>&nbsp;It can be helpful to choose 2 analogous hues of similar intensity. Find a color that is optically halfway between the 2 colors you selected (this refers to halfway between the colors' hue, value, and intensity).&nbsp;<br></span>
+<ul>
+<li><span>Value: if you chose one light color and one dark color, the color in between will be of relatively medium value&nbsp;<br></span></li>
+<li><span>Hue: if you chose a Blue-green and a green, the color in between would be a blue-green that was mostly made up of Green.&nbsp;<br></span></li>
+<li><span>Intensity: if you chose a very bright color and a very dull color, the color in between would be of medium intensity. For Example: Color #1: a light, dull, Blue-green Plus Color #2: a dark, bright green. Equals Color #3: a medium value, medium intensity Blue-green that was mostly green with just a little blue in it.&nbsp;<br></span></li>
+<li><span>When you start getting close to finding a color that is exactly in between, look at the effect it creates. If color #1 looks like it is on top of color #2, then you probably need to add more of color #2. If you do this correctly, you will create an <strong>illusion of transparency</strong>, and neither color will feel like it is resting on top of the other.&nbsp;</span></li>
+</ul>
+</li>
+<li>Please upload a PDF of your work to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=14Djw4geI_TosOaxIWvl-RzU-zr6iUU_s&amp;usp=drive_fs" target="_blank">4D — Color as Depth Cue &amp; Transparency — R2</a></li>
+</ol>
+</li>
+</ol>
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">4E — Simultaneous Contrast _</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Nov 17</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<p>"Color is the most relative of the design elements."</p>
+<p><em>Josef Albers</em></p>
+<p>&nbsp;</p>
+<h4>Vocabulary</h4>
+<ul>
+<li><strong>Hue</strong><span>- A property of color defined by distinctions within the visual spectrum.&nbsp; "Red," "blue," and "green" are examples of hue names.</span></li>
+<li><strong>Value- </strong><span>Measures the relative lightness or darkness of a color (LIGHT &amp; DARK are the key words when discussing value)</span></li>
+<li><strong>Intensity</strong><span>- The saturation of hue, or the degree of distance from neutral gray.&nbsp; (BRIGHT &amp; DULL are the key words used in discussing intensity).&nbsp; Intensity is also referred to as Chroma &amp; Saturation.</span></li>
+<li><strong>Tint-</strong><span> A Hue mixed with White (pink is a tint of red)</span></li>
+<li><strong>Shade-</strong><span> A Hue mixed with black</span></li>
+<li><strong>Simultaneous Contrast</strong><span>- The phenomenon that occurs when a color appears to change when seen against a different background.</span></li>
+</ul>
+<hr>
+<h4><span>Task</span></h4>
+<ol>
+<li><span><a class="instructure_file_link inline_disabled" title="SimultaniousContrast_02_pa.ai" href="https://meca.instructure.com/courses/3252/files/322675?verifier=fe9b6087-1ecc-4e6f-a6ff-701e42f6cc6d&amp;wrap=1" target="_blank" data-canvas-previewable="false" data-api-endpoint="https://meca.instructure.com/api/v1/courses/3252/files/322675" data-api-returntype="File">Using this template</a>, attempt to achieve the following five simultaneous contrast illusions</span>
+<ol>
+<li><span>Make two swatches of the same gray color look like two different grays&nbsp;</span></li>
+<li><span>Make two different gray swatches look like one gray</span></li>
+<li><span>Make two colors of the same hue but different saturation appear the same</span></li>
+<li><span>Make one color swatch appear as two by changing the hue and saturation</span></li>
+<li><span>Make two swatches of very different hue, saturation, and brightness appear as one</span></li>
+</ol>
+</li>
+<li>Create an alternative version of the "depth" color composition in which all the colors share the same visual weight, i.e., the image appears to vibrate and disappear.</li>
+<li>Take screenshots of the wireframes of your Illustrator drawings with the anchor points selected and add those screenshots to your deck.&nbsp;</li>
+<li>Make revisions to Project 4 milestones as necessary</li>
+<li>Ensure all of your work from Project 4 is collected in your deck; make sure the deck has consistent paragraph styles, footer, margins, gutters, hanglines, and folios.</li>
+<li>Please upload your .pdf to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1BFT0Apu0VeRYZivMk4eRvmzqqlZ9aPU8&amp;usp=drive_fs" target="_blank">/4E — Revisions and Collection Deck.</a></li>
+</ol>
+<p>&nbsp;</p>
+
+                        
+                    </div>
+                </details></div>
+            
+        </details>
+
+        <details class="module" open>
+            <summary>
+                <div class="module-head-left"><span class="module-arrow" style="color:#955BD7;">▶</span><h4>5 — Nature &amp; Deconstruction</h4></div>
+            </summary>
+            
+            <div class="module-body">
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5 – Nature &amp; Dencontruction — Overview &amp; Objectives</span></div>
+                        <div class="item-right">
+                            
+                            <span class="meta-text">Page</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h4>Learning Objectives</h4>
+    <ul>
+        <li>Develop and apply a consistent shape language.</li>
+        <li>Derive design ideas inspired by natural forms.</li>
+        <li>Conduct embodied visual research to inform concept development.</li>
+        <li>Demonstrate complete authorship from concept through composition.</li>
+        <li>Organize visual space to create clear spatial hierarchies.</li>
+        <li>Apply monocular depth cues to suggest depth and scale.</li>
+        <li>Adapt compositions effectively across multiple aspect ratios.</li>
+        <li>Use non-perspective spatial organization techniques for alternative layouts.</li>
+    </ul>
+    <p>&nbsp;</p>
+    <hr>
+    <p><strong>Overview</strong><br>We will be developing a three-frame storyboard at two different
+        aspect ratios, starting with 16 x 9.&nbsp;<br><br>For example:</p>
+    <ul>
+        <li>Koi pond to dessert</li>
+        <li>Great lawn to Greenhouse</li>
+        <li>Children’s garden to mangroves</li>
+    </ul>
+    <p><br>First, you'll establish a visual language by choosing a lens, preferably elemental geometric
+        form/unit, and then using that <strong>unit/lens</strong> as building blocks to create
+        abstracted illustrations of your scenes. Next, you'll develop those scenes into a three-frame
+        storyboard for a 10-second piece, with a start frame in one location and an end frame in a
+        different location, and a transition frame between the two. This transition should implement
+        <strong>transformation</strong> rather than just a simple camera move. Finally, we'll adapt
+        these three frame storyboards to other aspect ratios ( very wide or very tall ).
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <h4> Purpose </h4>
+    <ul>
+        <li><span data-preserver-spaces="true">To use the natural world as inspiration to create
+                authentic, original work.</span></li>
+        <li><span data-preserver-spaces="true">Use nature as a guide to formal harmonies in palette,
+                shape, and layout.</span></li>
+        <li><span data-preserver-spaces="true">&nbsp;To be able to leverage unifying formal
+                attributes within a design</span></li>
+        <li><span data-preserver-spaces="true">Provide a construct to investigate the tension
+                between symmetry and contrast</span></li>
+        <li><span data-preserver-spaces="true">To be able to leverage abstraction. For
+                example:</span>
+            <ul>
+                <li><span data-preserver-spaces="true">Simplified shapes create opportunities for
+                        transitions that go beyond simple camera moves</span></li>
+                <li><span data-preserver-spaces="true">The abstracted form can create visual and
+                        conceptual connections between disparate objects ( ambiguity )</span></li>
+            </ul>
+        </li>
+        <li><span data-preserver-spaces="true">To provide a methodology to create a visual language
+                that connects to an existing brand or a desired emotional response ( universal
+                language )<br></span></li>
+    </ul>
+    <hr>
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5A — Document ( Site Visit )</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Oct 3</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+
+
+
+
+<h4>Original Visual Research</h4>
+<hr>
+<ol>
+<li><strong>I will lead a group to Peak's Island on Saturday, October 3rd, from the ferry terminal at&nbsp; </strong>56 Commercial Street, Portland, Maine 04101. Please be there at <strong>12 noon with your ticket</strong>; the boat leaves at 12:15. Wear comfortable shoes, and bring water and a windbreaker/sweatshirt in case it gets chilly.<strong></strong></li>
+<li><strong>Thoroughly document </strong><span data-preserver-spaces="true"><strong>the scenes. </strong>Take many pictures.<strong> </strong>Include wide shots from various angles: during the boat ride and when walking around Peaks/Portland. Make sure to document plants, trees, flowers, wildlife, and human-made objects.&nbsp;</span></li>
+<li><span data-preserver-spaces="true"><strong>Upload all of your research</strong> to your folder in <a class="inline_disabled" href="https://drive.google.com/drive/folders/111dgFOQpUv7szKpnkMOTC7XbvE4btgWv" target="_blank">/5A — Document ( Site Visit)</a></span></li>
+<li><span data-preserver-spaces="true"><strong>Consider Next Steps: </strong>This project will be on the back burner for a while and doesn't at all need to be finalized now, but start to consider two very different locations to focus on, for example, the beach and the forest or pier and fort. Think about what shape language ( circle, polygon, square, hexagon, loop, etc.) and/or approaches ( vector, 3D, paper, gesture, constructed, etc.) you're going to choose, and make sure you have sufficient coverage to have a reference for anything you may want to create.<br><a class="inline_disabled" href="https://order-theory.org/abstracting-nature-haeri-cho" target="_blank">Here is a circle-based student example</a></span></li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+
+
+
+
+
+
+
+
+
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5B — Visual Language — Direction 1, Geometric</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Nov 20</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<p><a class="inline_disabled" href="https://www.figma.com/deck/yxKY2mrIA3be5XH5fgvKS6/22-%E2%80%94-2D-%E2%80%94-Shape-Language-%E2%80%94-Final-Project?node-id=17002-422&amp;p=f&amp;viewport=639%2C154%2C0.15&amp;t=FeOASPk2t23QSGn5-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank">Lecture — Shape Language</a></p>
+<p>Password: <em>meca&amp;d</em></p>
+<hr>
+<h4><strong>Task</strong></h4>
+<hr>
+<ol>
+<li>Select <strong>two different settings</strong>, for example, a wooded area and a shoreline. I would recommend pooling resources from your classmates.</li>
+<li>Select shapes to work with; if in doubt, use circles and rectangles.&nbsp;</li>
+<li><strong>Illustrate and abstract key objects to work out a consistent geometric visual language:<br></strong>Whatever shape language you choose, make sure you can rearrange your forms and, if necessary, animate them. <strong>Studio Ghibli, Pixar, and Disney-style cell-animated forms do not align with the objectives of this particular milestone</strong><span>. Your task is ultimately to create a consistent visual language using geometry that can be deconstructed and reformed to transform one setting into another.</span><strong> </strong>
+<ol>
+<li>A Plant — Full Specimen</li>
+<li>A Flower ( or detail of a plant if flowers are unavailable)</li>
+<li>An Animal / Insect / Bird / Crab / Etc. (something that moves)</li>
+<li>A human-made element (object, architecture, environment, not a sculpture of an animal or plant)</li>
+</ol>
+</li>
+<li><strong>Consider the following:</strong><br>These illustrations could serve as elements within your future landscape frames. They will help you determine the visual language of your frames. When creating these illustrations, keep in mind the following criteria:
+<ol>
+<li>Is there a consistent visual language, in this case, for direction 1, an underlying geometry?</li>
+<li>Are these forms and colors derived from your documentation and reality?</li>
+<li>Is it aesthetically appealing?</li>
+</ol>
+</li>
+<li><strong>&nbsp;Organize:<br></strong>Organize your work into a 1920 pt x 1080 pt deck. Your layout/typeface, etc., should be chosen to complement the visual language you've created. Please include the following pages ( We will eventually collect all the work you've done this semester into a single document, so you can start adding pages to a deck you've already built for a previous project):
+<ol>
+<li>Cover: Include: Project Name, Class Name, Date, Your Name, Location Name.&nbsp;</li>
+<li>Starting Scene &amp; End Scene: Include a wide-angle reference photo for your starting scene and end scene.</li>
+<li>Shape Language: Include the primary and auxiliary shapes that define the shape language of your illustration. Also include a blurb of why you've chosen those shapes and how they relate to your starting and ending scene.</li>
+<li>Plant/Full Specimen: Include reference photo and illustration side by side</li>
+<li>Flower/Detail: Include reference photo and illustration side by side</li>
+<li>Animal / Insect / Bird / Crab (something that moves): Include reference photo and illustration side by side</li>
+<li>Human-made element (object, architecture, environment, not a sculpture of an animal or plant, please.</li>
+<li>All four illustrations together to see if they feel like a set and see if they share a cohesive visual language</li>
+</ol>
+</li>
+<li><strong>Post:<br></strong>Upload a PDF to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1nd79qoi96O762esbDK1iG9I1B8iXchuO&amp;usp=drive_fs" target="_blank">/5B — Visual Language — Direction 1, Geometric</a> no later than 15 minutes before class, and double-check that your images are not pixelated and your fonts have loaded. If you're missing any of the above elements or have not addressed this project's constraints, you will not get credit for this milestone.</li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5C — Visual Language — Direction 2, Material, Gesture or Other</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Dec 1</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<p><strong>Task</strong></p>
+<div class="canvas-wrapper"><hr>
+<ol>
+<li>Determine an approach you'd like to work with that gives your illustrations a cohesive visual language; this could be material-based (ink, collage), 3D, physical, based on recurring gestures, or something else.&nbsp;</li>
+<li><strong>Illustrate and abstract key objects using your determined approach as a lens: </strong><span>Your task is ultimately to create a consistent visual language using a method of your choosing that can be deconstructed and reformed to transform one setting into another.</span><strong> </strong>
+<ol>
+<li>A Plant — Full Specimen</li>
+<li>A Flower ( or detail of a plant if flowers are unavailable)</li>
+<li>An Animal / Insect / Bird / Crab/ Molusk (something that moves)</li>
+<li>A human-made element (object, architecture, environment, not a sculpture of an animal or plant)</li>
+</ol>
+</li>
+<li><strong>Consider the following:</strong><br>These illustrations could serve as elements within your future landscape frames. They will help you determine the visual language of your frames. When creating these illustrations, keep in mind the following criteria:
+<ol>
+<li>Is there a consistent visual language, in this case, for direction 1, an underlying geometry?</li>
+<li>Are these forms and colors derived from your documentation and reality?</li>
+<li>Is it aesthetically appealing?</li>
+</ol>
+</li>
+<li><strong>&nbsp;Organize:<br></strong>Add the following pages to your deck
+<ol>
+<li>A visual and blurb of your new approach</li>
+<li>Plant/Full Specimen: Include reference photo and illustration side by side</li>
+<li>Flower/Detail: Include reference photo and illustration side by side</li>
+<li>Animal / Insect / Bird / Crab (something that moves): Include reference photo and illustration side by side</li>
+<li>Human-made element (object, architecture, environment, not a sculpture of an animal or plant, please.</li>
+<li>All four illustrations together to see if they feel like a set and see if they share a cohesive visual language</li>
+</ol>
+</li>
+<li><strong>Post:<br></strong>Upload a PDF to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1jKxH2WXBx_f44o3GieIUk8YOl3QiM_lw&amp;usp=drive_fs" target="_blank">/5C —&nbsp;Visual Language — Direction 2, Material, Gesture or Other</a> no later than 15 minutes before class and double-check that your images are clear and your fonts have loaded. If you're missing any of the above elements or have not addressed this project's constraints, you will not get credit for this milestone.</li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5D – Start Scene, Transition, End Scene</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Dec 4</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<div class="page" title="Page 1">
+<div class="section">
+<div class="layoutArea">
+<div class="column">
+<p>Pick a direction between 5B or 5C and add a page to your deck with at least three 1920 x 1080 styleframes in sequence: start scene, transition, end scene. The transition frame should be as aesthetically appealing as your start scene and end scene and involve some sort of <strong>transformation, not just a camera move.</strong></p>
+<p>Start thinking about how your frames and your approach can be adapted to a very wide aspect ratio.</p>
+<p>&nbsp;</p>
+</div>
+<div class="column">
+<p><strong>Criteria</strong></p>
+<ul>
+<li>Is there a consistent visual language?</li>
+<li>Are these forms and colors derived from your documentation?</li>
+<li>Is there an establishing scene and an ending scene · Is your transition compelling /engaging?</li>
+<li>Is it aesthetically appealing?<br><br><br></li>
+</ul>
+<p>Upload a .pdf of your progress to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1DV3PSLhI3CtqenkjNZkRmlTBK38n-5AD&amp;usp=drive_fs" target="_blank">/5D – Start Scene, Transition, End Scene</a></p>
+</div>
+</div>
+</div>
+</div>
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5E — Revised Sequence</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Dec 8</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<p>Revise the three-frame storyboards created in the last milestone. Add your revisions to your deck and post a .pdf to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1jPVc5DjGDBP-SKg-Nv03skavabxc9pCw&amp;usp=drive_fs" target="_blank">/5E — Revised Sequence</a></p>
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5F — Format Agnostic</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Dec 11</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<h4>Task</h4>
+<table border="0">
+<tbody>
+<tr>
+<td><strong>1.</strong></td>
+<td><strong>Refine<br></strong></td>
+<td>Revise your 1920px x 1080px (16:9) (three) frame sequences based on the feedback you've received in class<br><br></td>
+</tr>
+<tr>
+<td><strong>2.</strong></td>
+<td><strong>Wide</strong></td>
+<td>Add a wide 3840px x 640px (6:1) version of one of your strongest frames. If you are doing a 3D or lens-based approach, how are you adapting to the distortion this will introduce?<br><br></td>
+</tr>
+<tr>
+<td><strong>3.</strong></td>
+<td><strong>Tall</strong></td>
+<td>Add a tall 540px x 1080px (1:3) version of one of your strongest frames. If you are doing a 3D or lens-based approach, how are you adapting to the distortion this will introduce?<br><br></td>
+</tr>
+<tr>
+<td><strong>4.</strong></td>
+<td><strong>Post</strong></td>
+<td>Update your deck by adding revision pages; the wide frame can be on the same page of your 3-up sequence if there's room.<br><br><br><br></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Upload your work to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1RxG_qeqFVajoiMDV7aFQfWpUTDV8LnGP&amp;usp=drive_fs" target="_blank">/5F — Format Agnostic</a></p>
+<p>&nbsp;</p>
+
+                        <div class="rubric"><h5 class="meta-text" style="margin-bottom:0.5rem;">Grading Rubric</h5><div class="rubric-row"><div>Aesthetic Appeal</div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Scope</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">What is the production value of your work? How far have you gone relative to your peers?</div></div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Adaptability</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">How well does your approach adapt to various aspect ratios.</div></div><div class="rubric-pts">25 pts</div></div><div class="rubric-row"><div><strong>Transformation</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is there an engaging transformation from the starting scene to the ending scene?</div></div><div class="rubric-pts">25 pts</div></div></div>
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5G — Final Candidate &amp; Presentation</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Dec 15</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<ol>
+<li>Be prepared to take your classmates clearly through your process and visual language for the final project.
+<ol>
+<li>What are the two locations you've chosen</li>
+<li>What are the two approaches you explored
+<ol>
+<li>What are the rules that define them (e.g., shapes, method, brushes, material, gesture, etc.)</li>
+<li>Where do the palettes come from is there any color harmonies or concepts at work?</li>
+</ol>
+</li>
+<li>How do you adapt to the different aspect ratios</li>
+<li>What were the challenges you encountered when creating work</li>
+</ol>
+</li>
+<li>Upload the complete deck for all the work you've created this semester to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1wv6af6FJtNbCRJKRXLpJ9FakU8PlAvCX&amp;usp=drive_fs" target="_blank">/5G — Final Candidate &amp; Presentation</a></li>
+</ol>
+
+                        
+                    </div>
+                </details>
+                <details class="item">
+                    <summary>
+                        <div class="item-left"><span class="item-title">5H — Revisions &amp; Evaluation</span></div>
+                        <div class="item-right">
+                            <span class="due-date">Dec 18</span>
+                            <span class="meta-text">Assignment</span>
+                        </div>
+                    </summary>
+                    <div class="item-body">
+                        
+<p>Upload a deck with all the work you've completed this semester to your folder in <a class="inline_disabled" href="https://drive.google.com/open?id=1XDfnebA_XGwEgraE-iBJgxYThklbgmda&amp;usp=drive_fs" target="_blank">/5H — Revisions &amp; Evaluation</a></p>
+
+                        <div class="rubric"><h5 class="meta-text" style="margin-bottom:0.5rem;">Grading Rubric</h5><div class="rubric-row"><div>Aesthetic Appeal</div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Scope</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">What is the production value of your work? How far have you gone relative to your peers?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Adaptability</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">How well does your approach adapt to various aspect ratios.</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Transformation</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Is there an engaging transformation from the starting scene to the ending scene?</div></div><div class="rubric-pts">20 pts</div></div><div class="rubric-row"><div><strong>Organization / Clarity</strong><div style="color:#888;font-size:0.78rem;margin-top:0.2rem;">Have you clearly presented your work in a well-organised, thorough, visually consistent deck? Have you included all the work completed this semester, including process work and revisions?</div></div><div class="rubric-pts">20 pts</div></div></div>
+                    </div>
+                </details></div>
+            
+        </details>
+    </section>
+</main>
+</body>
+</html>
