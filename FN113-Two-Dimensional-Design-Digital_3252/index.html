@@ -68,6 +68,30 @@ details.item[open] > summary .item-left::before { transform: rotate(90deg); }
 .rubric-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid #eee; }
 .rubric-row:last-child { border-bottom: none; }
 .rubric-pts { font-weight: 600; color: #111; white-space: nowrap; }
+.syllabus-card { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.04); padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
+.syllabus-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem 1.5rem; }
+.fact-val { color: #111; font-size: 0.85rem; margin-top: 0.15rem; }
+.fact-val a { color: #1565C0; text-decoration: none; }
+.fact-val a:hover { text-decoration: underline; }
+.syllabus-desc { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #eee; color: #444; }
+.syllabus-desc p { margin-top: 0.4rem; }
+.syllabus-more { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.syllabus-more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: #111; }
+.syllabus-more > summary::-webkit-details-marker { display: none; }
+.syllabus-more > summary::before { content: "▶"; font-size: 0.65rem; color: #888; transition: transform 0.15s; }
+.syllabus-more[open] > summary::before { transform: rotate(90deg); }
+.syllabus-more-body { padding: 1rem 0 0 1.25rem; color: #555; }
+.lectures-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; }
+.lectures-folder-link { font-size: 0.75rem; font-weight: 600; color: #1565C0; text-decoration: none; white-space: nowrap; }
+.lectures-folder-link:hover { text-decoration: underline; }
+.lecture-ext { font-size: 0.75rem; color: #1565C0; text-decoration: none; white-space: nowrap; }
+.lecture-ext:hover { text-decoration: underline; }
+.lecture-embed iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid #eee; margin-top: 0.5rem; }
+@media print {
+  body { background: #fff !important; padding: 0 !important; max-width: none !important; }
+  .syllabus-card, .gantt, details.module { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+  .lecture-embed { display: none; }
+}
 body { max-width: 1120px; background: #f4f4f4; }
 header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
 .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
@@ -86,117 +110,38 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
     
 </header>
 <main>
-    <div class="gantt">
-        <div class="gantt-row">
-            <div class="gantt-label">1 — Frame &amp; Field</div>
-            <div class="gantt-track">
-                <div class="gantt-bar" style="left:0.00%;width:22.22%;background:#DB5A54;" title="1 — Frame &amp; Field">
-                    <span>3 wks</span>
-                </div>
+    <section class="syllabus-card"><div class="syllabus-facts">
+            <div>
+                <div class="meta-text">Course Directory</div>
+                <div class="fact-val"><a href="https://drive.google.com/open?id=126Z0cIBfwCp26HapjYA6Y-BUYGrRGIDT&amp;usp=drive_fs">Link to Google Drive</a></div>
             </div>
-        </div>
-        <div class="gantt-row">
-            <div class="gantt-label">2 — Space &amp; Movement</div>
-            <div class="gantt-track">
-                <div class="gantt-bar" style="left:22.22%;width:14.81%;background:#E2BE5C;" title="2 — Space &amp; Movement">
-                    <span>2 wks</span>
-                </div>
+            <div>
+                <div class="meta-text">Instructor</div>
+                <div class="fact-val">Peter Alfano</div>
             </div>
-        </div>
-        <div class="gantt-row">
-            <div class="gantt-label">5 — Nature &amp; Deconstruction</div>
-            <div class="gantt-track">
-                <div class="gantt-bar" style="left:37.04%;width:29.63%;background:#955BD7;" title="5 — Nature &amp; Deconstruction">
-                    <span>4 wks</span>
-                </div>
+            <div>
+                <div class="meta-text">Email</div>
+                <div class="fact-val"><a href="mailto:palfano@meca.edu" target="_blank">palfano@meca.edu</a></div>
             </div>
-        </div>
-        <div class="gantt-row">
-            <div class="gantt-label">3 — Material, Lens, Light &amp; Process (Text as Image)</div>
-            <div class="gantt-track">
-                <div class="gantt-bar" style="left:66.67%;width:14.81%;background:#56C271;" title="3 — Material, Lens, Light &amp; Process (Text as Image)">
-                    <span>2 wks</span>
-                </div>
+            <div>
+                <div class="meta-text">Semester</div>
+                <div class="fact-val">Fall 2026</div>
             </div>
-        </div>
-        <div class="gantt-row">
-            <div class="gantt-label">4 — Color</div>
-            <div class="gantt-track">
-                <div class="gantt-bar" style="left:81.48%;width:18.52%;background:#4BA3C3;" title="4 — Color">
-                    <span>2.5 wks</span>
-                </div>
+            <div>
+                <div class="meta-text">Location</div>
+                <div class="fact-val">POR 305</div>
             </div>
-        </div></div>
-    <section>
-        
-        <details class="module" open>
-            <summary>
-                <div class="module-head-left"><span class="module-arrow" style="color:#D3D3D3;">▶</span><h4>0 — Overview</h4></div>
-            </summary>
-            
-            <div class="module-body">
-                <details class="item">
-                    <summary>
-                        <div class="item-left"><span class="item-title">Overview &amp; Important Links (Homepage)</span></div>
-                        <div class="item-right">
-                            
-                            <span class="meta-text">Page</span>
-                        </div>
-                    </summary>
-                    <div class="item-body">
-                        <hr>
-<table class="pa_container">
-<tbody>
-<tr>
-<td><strong>Course Title</strong></td>
-<td>2D Design</td>
-</tr>
-<tr>
-<td><strong>Course Code</strong></td>
-<td>FN113</td>
-</tr>
-<tr>
-<td><strong>Course Directory</strong></td>
-<td><a href="https://drive.google.com/open?id=126Z0cIBfwCp26HapjYA6Y-BUYGrRGIDT&amp;usp=drive_fs">Link to Google Drive</a></td>
-</tr>
-<tr>
-<td><strong>Note</strong></td>
-<td>This course is meant to be viewed via a web browser on a desktop/laptop computer and may not format correctly or work on Canvas's proprietary phone app</td>
-</tr>
-<tr>
-<td><strong>Instructor</strong></td>
-<td>Peter Alfano</td>
-</tr>
-<tr>
-<td><strong>Email</strong></td>
-<td><a href="mailto:palfano@meca.edu" target="_blank">palfano@meca.edu</a></td>
-</tr>
-<tr>
-<td><strong>Semester</strong></td>
-<td>Fall 2026</td>
-</tr>
-<tr>
-<td><strong>Location</strong></td>
-<td>POR 305</td>
-</tr>
-<tr>
-<td><strong>Day/Time</strong></td>
-<td><span>Tuesdays &amp; Fridays, 12 – 2:45 pm</span></td>
-</tr>
-<tr>
-<td><strong>Office Hours</strong></td>
-<td><span>Mondays &amp; Thursdays, 12 – 1 pm or by appointment</span></td>
-</tr>
-</tbody>
-</table>
-<p>&nbsp;</p>
-<hr>
-<div class="pa_video_and_text">
-<div>
-<h4>Course Description</h4>
-<p>This course cultivates an understanding of design and composition through an in-depth investigation of two-dimensional phenomena and perceptual color. Through the successful completion of carefully sequenced exercises, students will gain an understanding of composition and design while developing the dexterity and skills with digital tools necessary to create work with intention and precision. The course works in conjunction with all Foundation studio, Liberal Arts, and Art History courses. Required: 3 credits/semester; 6 hours/week. No prerequisite.</p>
-<p>&nbsp;</p>
-</div>
+            <div>
+                <div class="meta-text">Day/Time</div>
+                <div class="fact-val"><span>Tuesdays &amp; Fridays, 12 – 2:45 pm</span></div>
+            </div>
+            <div>
+                <div class="meta-text">Office Hours</div>
+                <div class="fact-val"><span>Mondays &amp; Thursdays, 12 – 1 pm or by appointment</span></div>
+            </div></div><div class="syllabus-desc"><div class="meta-text">Course Description</div><p>This course cultivates an understanding of design and composition through an in-depth investigation of two-dimensional phenomena and perceptual color. Through the successful completion of carefully sequenced exercises, students will gain an understanding of composition and design while developing the dexterity and skills with digital tools necessary to create work with intention and precision. The course works in conjunction with all Foundation studio, Liberal Arts, and Art History courses. Required: 3 credits/semester; 6 hours/week. No prerequisite.</p></div><details class="syllabus-more">
+            <summary>Syllabus, Supplies &amp; Course Info</summary>
+            <div class="syllabus-more-body item-body"><div class="pa_video_and_text">
+
 <div>
 <h4>Supplies</h4>
 <p>This is one of your first classes at the college, so the list is extensive; however, many of these supplies will be similar across your classes and carry over throughout your time here.</p>
@@ -268,18 +213,154 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
 </li>
 </ul>
 </div>
-</div>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-
-                        
+</div></div>
+        </details></section>
+    <div class="gantt">
+        <div class="gantt-row">
+            <div class="gantt-label">1 — Frame &amp; Field</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:0.00%;width:22.22%;background:#DB5A54;" title="1 — Frame &amp; Field">
+                    <span>3 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">2 — Space &amp; Movement</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:22.22%;width:14.81%;background:#E2BE5C;" title="2 — Space &amp; Movement">
+                    <span>2 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">5 — Nature &amp; Deconstruction</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:37.04%;width:29.63%;background:#955BD7;" title="5 — Nature &amp; Deconstruction">
+                    <span>4 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">3 — Material, Lens, Light &amp; Process (Text as Image)</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:66.67%;width:14.81%;background:#56C271;" title="3 — Material, Lens, Light &amp; Process (Text as Image)">
+                    <span>2 wks</span>
+                </div>
+            </div>
+        </div>
+        <div class="gantt-row">
+            <div class="gantt-label">4 — Color</div>
+            <div class="gantt-track">
+                <div class="gantt-bar" style="left:81.48%;width:18.52%;background:#4BA3C3;" title="4 — Color">
+                    <span>2.5 wks</span>
+                </div>
+            </div>
+        </div></div>
+    
+        <details class="module" open>
+            <summary>
+                <div class="lectures-head">
+                    <div class="module-head-left">
+                        <span class="module-arrow" style="color:#111;">▶</span>
+                        <h4>Lectures &amp; Slide Decks <span class="meta-text" style="margin-left:0.5rem;">6</span></h4>
                     </div>
-                </details></div>
-            
+                    <a class="lectures-folder-link" href="https://www.figma.com/files/folder/638583747" target="_blank" rel="noopener">All Lectures in Figma ↗</a>
+                </div>
+            </summary>
+            <div class="module-body">
+            <details class="item">
+                <summary>
+                    <div class="item-left">
+                        <span style="display:inline-block;width:8px;height:8px;background:#DB5A54;flex-shrink:0;"></span>
+                        <span class="item-title">Lecture — Figure Ground &amp; Closure</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="meta-text">1 — Frame &amp; Field</span>
+                        <a class="lecture-ext" href="https://www.figma.com/deck/F0wIMoN8sIK3Xo5fTfZDt8/03-%E2%80%94-2D-%E2%80%94-Emergence---Implied-Whole?node-id=1002-39&amp;p=f&amp;viewport=160%2C24%2C0.56&amp;t=NX6AOENDo5vHKaV1-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </summary>
+                <div class="item-body lecture-embed">
+                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FF0wIMoN8sIK3Xo5fTfZDt8%2F03-%25E2%2580%2594-2D-%25E2%2580%2594-Emergence---Implied-Whole%3Fnode-id%3D1002-39%26p%3Df%26viewport%3D160%252C24%252C0.56%26t%3DNX6AOENDo5vHKaV1-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Figure Ground &amp; Closure"></iframe>
+                </div>
+            </details>
+            <details class="item">
+                <summary>
+                    <div class="item-left">
+                        <span style="display:inline-block;width:8px;height:8px;background:#DB5A54;flex-shrink:0;"></span>
+                        <span class="item-title">Lecture — Review &amp; Logistics</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="meta-text">1 — Frame &amp; Field</span>
+                        <a class="lecture-ext" href="https://www.figma.com/deck/cNKzZHfLE7JrarM5Tm5Vj2/04-%E2%80%94-2D-%E2%80%94-Review--Balance-Examples?node-id=2009-189&amp;viewport=-80%2C-71%2C0.57&amp;t=VF9K92D86WhcdSlR-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </summary>
+                <div class="item-body lecture-embed">
+                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FcNKzZHfLE7JrarM5Tm5Vj2%2F04-%25E2%2580%2594-2D-%25E2%2580%2594-Review--Balance-Examples%3Fnode-id%3D2009-189%26viewport%3D-80%252C-71%252C0.57%26t%3DVF9K92D86WhcdSlR-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Review &amp; Logistics"></iframe>
+                </div>
+            </details>
+            <details class="item">
+                <summary>
+                    <div class="item-left">
+                        <span style="display:inline-block;width:8px;height:8px;background:#DB5A54;flex-shrink:0;"></span>
+                        <span class="item-title">Lecture — Gestalt Part 2 &amp; Universal Language</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="meta-text">1 — Frame &amp; Field</span>
+                        <a class="lecture-ext" href="https://www.figma.com/deck/DG2i0bSzKivDoXQqYWJXsH/05-%E2%80%94-2D-%E2%80%94-Universal-Language---Gestalt-Part-2?node-id=3010-1332&amp;viewport=243%2C138%2C0.33&amp;t=n12T4Mf0n4ajAS8S-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </summary>
+                <div class="item-body lecture-embed">
+                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FDG2i0bSzKivDoXQqYWJXsH%2F05-%25E2%2580%2594-2D-%25E2%2580%2594-Universal-Language---Gestalt-Part-2%3Fnode-id%3D3010-1332%26viewport%3D243%252C138%252C0.33%26t%3Dn12T4Mf0n4ajAS8S-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Gestalt Part 2 &amp; Universal Language"></iframe>
+                </div>
+            </details>
+            <details class="item">
+                <summary>
+                    <div class="item-left">
+                        <span style="display:inline-block;width:8px;height:8px;background:#56C271;flex-shrink:0;"></span>
+                        <span class="item-title">Examples Lecture</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="meta-text">3 — Material, Lens, Light &amp; Process (Text as Image)</span>
+                        <a class="lecture-ext" href="https://www.figma.com/deck/FGBWXiFhVrAkz7rROcDzCP/12-%E2%80%94-2D-%E2%80%94-Texture--Value---Process?node-id=5022-694&amp;viewport=-32%2C-10545%2C0.26&amp;t=MOZnH0JGwCpD5GSD-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </summary>
+                <div class="item-body lecture-embed">
+                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FFGBWXiFhVrAkz7rROcDzCP%2F12-%25E2%2580%2594-2D-%25E2%2580%2594-Texture--Value---Process%3Fnode-id%3D5022-694%26viewport%3D-32%252C-10545%252C0.26%26t%3DMOZnH0JGwCpD5GSD-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Examples Lecture"></iframe>
+                </div>
+            </details>
+            <details class="item">
+                <summary>
+                    <div class="item-left">
+                        <span style="display:inline-block;width:8px;height:8px;background:#4BA3C3;flex-shrink:0;"></span>
+                        <span class="item-title">Lecture — Color &amp; Examples</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="meta-text">4 — Color</span>
+                        <a class="lecture-ext" href="https://www.figma.com/deck/lVx8qpq4Rfnwgu64qYtLZj/17-%E2%80%94-2D-%E2%80%94-Color-Spaces?node-id=5005-820&amp;p=f&amp;viewport=98%2C271%2C0.09&amp;t=7J9ifHIeKvy7mVXC-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </summary>
+                <div class="item-body lecture-embed">
+                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FlVx8qpq4Rfnwgu64qYtLZj%2F17-%25E2%2580%2594-2D-%25E2%2580%2594-Color-Spaces%3Fnode-id%3D5005-820%26p%3Df%26viewport%3D98%252C271%252C0.09%26t%3D7J9ifHIeKvy7mVXC-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Color &amp; Examples"></iframe>
+                </div>
+            </details>
+            <details class="item">
+                <summary>
+                    <div class="item-left">
+                        <span style="display:inline-block;width:8px;height:8px;background:#955BD7;flex-shrink:0;"></span>
+                        <span class="item-title">Lecture — Shape Language</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="meta-text">5 — Nature &amp; Deconstruction</span>
+                        <a class="lecture-ext" href="https://www.figma.com/deck/yxKY2mrIA3be5XH5fgvKS6/22-%E2%80%94-2D-%E2%80%94-Shape-Language-%E2%80%94-Final-Project?node-id=17002-422&amp;p=f&amp;viewport=639%2C154%2C0.15&amp;t=FeOASPk2t23QSGn5-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </summary>
+                <div class="item-body lecture-embed">
+                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FyxKY2mrIA3be5XH5fgvKS6%2F22-%25E2%2580%2594-2D-%25E2%2580%2594-Shape-Language-%25E2%2580%2594-Final-Project%3Fnode-id%3D17002-422%26p%3Df%26viewport%3D639%252C154%252C0.15%26t%3DFeOASPk2t23QSGn5-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Shape Language"></iframe>
+                </div>
+            </details></div>
         </details>
-
+    <section>
+        
         <details class="module" open>
             <summary>
                 <div class="module-head-left"><span class="module-arrow" style="color:#DB5A54;">▶</span><h4>1 — Frame &amp; Field</h4></div>
