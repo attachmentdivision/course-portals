@@ -86,7 +86,9 @@ details.item[open] > summary .item-left::before { transform: rotate(90deg); }
 .lectures-folder-link:hover { text-decoration: underline; }
 .lecture-ext { font-size: 0.75rem; color: #1565C0; text-decoration: none; white-space: nowrap; }
 .lecture-ext:hover { text-decoration: underline; }
-.lecture-embed iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid #eee; margin-top: 0.5rem; }
+.lecture-embed { padding: 0.5rem 0 1.25rem 0; }
+.lecture-frame { position: relative; width: 100%; height: 0; padding-bottom: calc(56.25% + 56px); }
+.lecture-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid #eee; margin: 0; aspect-ratio: auto; }
 @media print {
   body { background: #fff !important; padding: 0 !important; max-width: none !important; }
   .syllabus-card, .gantt, details.module { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
@@ -262,7 +264,7 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                 <div class="lectures-head">
                     <div class="module-head-left">
                         <span class="module-arrow" style="color:#111;">▶</span>
-                        <h4>Lectures &amp; Slide Decks <span class="meta-text" style="margin-left:0.5rem;">6</span></h4>
+                        <h4>Lectures <span class="meta-text" style="margin-left:0.5rem;">6</span></h4>
                     </div>
                     <a class="lectures-folder-link" href="https://www.figma.com/files/folder/638583747" target="_blank" rel="noopener">All Lectures in Figma ↗</a>
                 </div>
@@ -280,7 +282,9 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                     </div>
                 </summary>
                 <div class="item-body lecture-embed">
-                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FF0wIMoN8sIK3Xo5fTfZDt8%2F03-%25E2%2580%2594-2D-%25E2%2580%2594-Emergence---Implied-Whole%3Fnode-id%3D1002-39%26p%3Df%26viewport%3D160%252C24%252C0.56%26t%3DNX6AOENDo5vHKaV1-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Figure Ground &amp; Closure"></iframe>
+                    <div class="lecture-frame">
+                        <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FF0wIMoN8sIK3Xo5fTfZDt8%2F03-%25E2%2580%2594-2D-%25E2%2580%2594-Emergence---Implied-Whole%3Fnode-id%3D1002-39%26p%3Df%26viewport%3D160%252C24%252C0.56%26t%3DNX6AOENDo5vHKaV1-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Figure Ground &amp; Closure"></iframe>
+                    </div>
                 </div>
             </details>
             <details class="item">
@@ -295,7 +299,9 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                     </div>
                 </summary>
                 <div class="item-body lecture-embed">
-                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FcNKzZHfLE7JrarM5Tm5Vj2%2F04-%25E2%2580%2594-2D-%25E2%2580%2594-Review--Balance-Examples%3Fnode-id%3D2009-189%26viewport%3D-80%252C-71%252C0.57%26t%3DVF9K92D86WhcdSlR-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Review &amp; Logistics"></iframe>
+                    <div class="lecture-frame">
+                        <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FcNKzZHfLE7JrarM5Tm5Vj2%2F04-%25E2%2580%2594-2D-%25E2%2580%2594-Review--Balance-Examples%3Fnode-id%3D2009-189%26viewport%3D-80%252C-71%252C0.57%26t%3DVF9K92D86WhcdSlR-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Review &amp; Logistics"></iframe>
+                    </div>
                 </div>
             </details>
             <details class="item">
@@ -310,7 +316,9 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                     </div>
                 </summary>
                 <div class="item-body lecture-embed">
-                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FDG2i0bSzKivDoXQqYWJXsH%2F05-%25E2%2580%2594-2D-%25E2%2580%2594-Universal-Language---Gestalt-Part-2%3Fnode-id%3D3010-1332%26viewport%3D243%252C138%252C0.33%26t%3Dn12T4Mf0n4ajAS8S-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Gestalt Part 2 &amp; Universal Language"></iframe>
+                    <div class="lecture-frame">
+                        <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FDG2i0bSzKivDoXQqYWJXsH%2F05-%25E2%2580%2594-2D-%25E2%2580%2594-Universal-Language---Gestalt-Part-2%3Fnode-id%3D3010-1332%26viewport%3D243%252C138%252C0.33%26t%3Dn12T4Mf0n4ajAS8S-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Gestalt Part 2 &amp; Universal Language"></iframe>
+                    </div>
                 </div>
             </details>
             <details class="item">
@@ -325,7 +333,9 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                     </div>
                 </summary>
                 <div class="item-body lecture-embed">
-                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FFGBWXiFhVrAkz7rROcDzCP%2F12-%25E2%2580%2594-2D-%25E2%2580%2594-Texture--Value---Process%3Fnode-id%3D5022-694%26viewport%3D-32%252C-10545%252C0.26%26t%3DMOZnH0JGwCpD5GSD-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Examples Lecture"></iframe>
+                    <div class="lecture-frame">
+                        <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FFGBWXiFhVrAkz7rROcDzCP%2F12-%25E2%2580%2594-2D-%25E2%2580%2594-Texture--Value---Process%3Fnode-id%3D5022-694%26viewport%3D-32%252C-10545%252C0.26%26t%3DMOZnH0JGwCpD5GSD-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Examples Lecture"></iframe>
+                    </div>
                 </div>
             </details>
             <details class="item">
@@ -340,7 +350,9 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                     </div>
                 </summary>
                 <div class="item-body lecture-embed">
-                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FlVx8qpq4Rfnwgu64qYtLZj%2F17-%25E2%2580%2594-2D-%25E2%2580%2594-Color-Spaces%3Fnode-id%3D5005-820%26p%3Df%26viewport%3D98%252C271%252C0.09%26t%3D7J9ifHIeKvy7mVXC-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Color &amp; Examples"></iframe>
+                    <div class="lecture-frame">
+                        <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FlVx8qpq4Rfnwgu64qYtLZj%2F17-%25E2%2580%2594-2D-%25E2%2580%2594-Color-Spaces%3Fnode-id%3D5005-820%26p%3Df%26viewport%3D98%252C271%252C0.09%26t%3D7J9ifHIeKvy7mVXC-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Color &amp; Examples"></iframe>
+                    </div>
                 </div>
             </details>
             <details class="item">
@@ -355,7 +367,9 @@ header { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
                     </div>
                 </summary>
                 <div class="item-body lecture-embed">
-                    <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FyxKY2mrIA3be5XH5fgvKS6%2F22-%25E2%2580%2594-2D-%25E2%2580%2594-Shape-Language-%25E2%2580%2594-Final-Project%3Fnode-id%3D17002-422%26p%3Df%26viewport%3D639%252C154%252C0.15%26t%3DFeOASPk2t23QSGn5-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Shape Language"></iframe>
+                    <div class="lecture-frame">
+                        <iframe loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdeck%2FyxKY2mrIA3be5XH5fgvKS6%2F22-%25E2%2580%2594-2D-%25E2%2580%2594-Shape-Language-%25E2%2580%2594-Final-Project%3Fnode-id%3D17002-422%26p%3Df%26viewport%3D639%252C154%252C0.15%26t%3DFeOASPk2t23QSGn5-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Lecture — Shape Language"></iframe>
+                    </div>
                 </div>
             </details></div>
         </details>
